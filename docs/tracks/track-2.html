@@ -1,0 +1,217 @@
+<div class="bubble-card track-2" id="card-2">
+  <div class="card-summary">
+    <div class="card-icon" aria-label="RPG modernization">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    </div>
+    <div class="card-text">
+      <div class="card-label">Lab 2</div>
+      <div class="card-title">Program-Level Explanation &amp; Modernization</div>
+      <div class="card-desc">
+        Take a 30-year-old RPG program and bring it up to modern standards with Bob’s help.
+        <p class="mt-s"><strong>What you’ll do:</strong></p>
+        <p class="mt-xs"><strong>1. Understand the program.</strong> Ask Bob to explain a legacy OPM RPG program in plain English: what it does, how it works, and which files and programs it depends on.</p>
+        <p class="mt-xs"><strong>2. Modernize it.</strong> Use Bob’s guided RPG Modernization workflow to convert the fixed-format OPM code to modern free-format ILE RPG.</p>
+        <p class="mt-xs"><strong>3. Compile it.</strong> Let Bob compile the new program and, if there are errors, help you find and fix them.</p>
+        <p class="mt-s"><strong>Why it matters:</strong> Most IBM i shops have older programs that only a few people still understand. This lab shows how Bob can explain that code in minutes and modernize it into something today’s developers can easily read and maintain.</p>
+      </div>
+      <div class="card-meta">
+        <span class="card-tag">~15 min</span>
+        <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+        <span class="card-tag">RPG Modernization workflow</span>
+      </div>
+    </div>
+    <div class="card-chevron" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+    </div>
+  </div>
+
+  <div class="card-detail">
+    <div class="card-detail-inner">
+      <div class="overview-video">
+        <div class="overview-video-title">Lab 2 Overview</div>
+        <video controls preload="metadata" playsinline>
+          <source src="video/lab2_overview.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <a class="overview-video-link" href="video/lab2_overview.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+      </div>
+
+      <div class="detail-intro">Explain and modernize <code>FRS409</code> — the Order Modification Confirmation Window — from classic OPM RPG to modern free-format ILE RPG, then compile it directly on your IBM i.</div>
+
+      <div class="use-cases">
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">2.1 — Understand FRS409</div>
+            <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">Lab 2 Step by Step Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab2_exercise.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab2_exercise.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+              <div class="info-box">Note: this video walks through all of the steps in this lab (2.1, 2.2, and 2.3). Refer back to it from any later step if you need it.</div>
+            </div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Open FRS409 in the Object Browser</div>
+                  <div class="step-desc">In the Object Browser, expand the <code>FLGHT4nn</code> filter → <code>qrpgsrc</code> source file, and click <code>frs409.rpg</code> to open the source in the editor.</div>
+                  <div class="step-screenshot"><img src="img/expand-2.png" alt="Expanding the FLGHT4nn filter and opening frs409.rpg in qrpgsrc"/></div>
+                  <div class="info-box">💡 Notice the classic fixed-format OPM RPG style: F-specs at the top, indicator definitions, a workstation data structure (<code>WSDS</code>), <code>*ENTRY PLIST</code> with two parameters (<code>ORDER#</code> and <code>ENDYN</code>), and a <code>DOUEQ</code> / <code>CASEQ</code> dispatch loop handling F3, F12, and Enter keys.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Open Bob chat and verify IBM i Developer mode</div>
+                  <div class="step-desc">With <code>FRS409.RPG</code> open in the editor, open the Bob chat panel, click the mode selector at the bottom, and choose <strong>IBM i Developer</strong>.</div>
+                  <div class="step-screenshot"><img src="img/409-chat.jpeg" alt="Bob chat panel with IBM i Developer mode selected"/></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Ask Bob what the program does</div>
+                  <div class="step-desc">With <code>FRS409</code> open in the editor, type in the Bob chat:</div>
+                  <div class="step-prompt"><pre>What does this program do?</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-screenshot"><img src="img/sendbob.jpeg" alt="Sending the prompt to Bob"/></div>
+                  <div class="info-box">Bob will explain that <code>FRS409</code> is the <strong>Order Modification Confirmation Window</strong> — an OPM RPG program that displays a confirmation popup when a user modifies an order. It handles F3 (Exit), F12 (Cancel), and Enter key inputs via a DOUEQ loop with CASEQ dispatch subroutines.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Review the output Bob gives</div>
+                  <div class="step-desc">Bob reads the open source member and returns a complete breakdown of what FRS409 does.</div>
+                  <div class="step-screenshot"><img src="img/409-output.jpeg" alt="Bob's breakdown of what FRS409 does"/></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">2.2 — Modernize FRS409 Using the RPG Modernization Workflow</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Ask Bob to modernize the program</div>
+                  <div class="step-desc">With <code>FRS409</code> still open in the editor, type in the Bob chat:</div>
+                  <div class="step-prompt"><pre>Can you modernize this program using the RPG Modernization workflow?</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box">Bob recognizes the fixed-format OPM RPG code and launches the <strong>RPG Modernization (Fixed to Free Format)</strong> workflow. Choose <strong>Start workflow</strong>.</div>
+                  <div class="info-box">💡 <strong>You can also launch the workflow manually:</strong> click the <strong>workflow icon</strong> at the top of the Bob panel and select <strong>RPG Modernization (Fixed to Free Format)</strong>. Make sure your scope is set to <strong>Library List (QSYS)</strong> so Bob targets the IBM i source.
+                    <div class="step-screenshot" style="margin-top:8px">
+                      <img src="img/workflow_icon.png" alt="Workflow icon at the top of the Bob panel"/>
+                      <div class="step-screenshot-caption">Click the workflow icon at the top of the Bob panel to launch workflows manually</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Fill in the workflow form</div>
+                  <div class="step-desc">The workflow form opens. Fill in the details:
+                    <ul class="detail-list">
+                      <li><strong>Source file:</strong> <code>FLGHT4nn/QRPGSRC</code></li>
+                      <li><strong>Source member:</strong> <code>FRS409</code> (Bob pre-fills from the open editor)</li>
+                    </ul>
+                    Accept the other defaults and click <strong>Analyze Member</strong>. Bob will spin up a subagent to convert the fixed-format RPG to modern free-format ILE RPG, then run the Code for IBM i compile action for ILE RPG, triggering a <code>CRTBNDRPG</code> command on your LPAR. Watch the output in the terminal panel.
+                  </div>
+                  <div class="step-screenshot"><img src="img/start-workflow.jpeg" alt="RPG Modernization workflow detecting the active RPG member"/></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Confirm the output location</div>
+                  <div class="step-desc">When Bob prompts <strong>"Confirm Output Member Location"</strong>, ensure the path contains your library number. Approve the requested tasks. Bob will place the modernized source at <code>FLGHT4nn/QRPGLESRC/FRS409.RPGLE</code>.</div>
+                  <div class="step-screenshot"><img src="img/output-workflow.jpeg" alt="Subagent compile output and Confirm Output Member Location prompt"/></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Review and Approve tasks</div>
+                  <div class="step-desc">Bob analyzes the intermediate source file and generates a detailed conversion plan presented as a Todo List.
+                    <ul class="detail-list">
+                      <li>Review the proposed plan carefully to ensure it aligns with your intended modernization approach.</li>
+                      <li>Once the plan has been reviewed, click <strong>Approve todo tools for task</strong>.</li>
+                      <li>Bob will begin executing the conversion workflow.</li>
+                    </ul>
+                    During implementation, Bob may request approval before performing certain actions such as writing files, running compile commands, or fixing errors. Review these requests and approve them as needed to allow Bob to continue the modernization process.
+                  </div>
+                  <div class="step-screenshot"><img src="img/approve-task.jpeg" alt="Approving the todo tools for the task"/></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">2.3 — Review the Modernization Summary</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-desc">Bob automatically generates a <strong>Modernization Summary Report</strong> in the chat, including: what was changed and why, lines of code before vs. after, opcode-by-opcode conversion notes, and the compilation result.</div>
+                  <div class="info-box">🔍 <strong>Attention to detail:</strong> At the bottom of the Bob chat panel, click the <strong>File Changed</strong> item to see the diff for <code>FRS409.RPGLE</code>. In the Object Browser, right-click <code>FRS409.PGM</code> → <strong>Detail</strong> to check the new compile timestamp.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">(OPTIONAL) Save the report in your workspace</div>
+                  <div class="step-desc">If you would like to keep a copy of the modernization summary on the IBM i IFS, ask Bob to save it:</div>
+                  <div class="step-prompt"><pre>Save this modernization summary report to /home/ITZUSER/FLGHT4nn_FRS409_REPORT.md on the IBM i.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 2 Wrap-Up</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">Lab 2 Recap Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab2_recap.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab2_recap.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+            </div>
+            <p class="uc-desc">🎉 <strong>Nice work!</strong> In this exercise, you:</p>
+            <ul class="detail-list">
+              <li><strong>Understood</strong> a 30-year-old OPM RPG program with Bob’s plain-English explanation</li>
+              <li><strong>Modernized</strong> it to free-format ILE RPG using Bob’s guided workflow</li>
+              <li><strong>Compiled</strong> it directly on your IBM i, with Bob helping fix any errors</li>
+            </ul>
+            <p class="uc-desc">Your modernized program is saved at <code>FLGHT4nn/QRPGLESRC/FRS409.RPGLE</code>. Open it next to the original to see the difference.</p>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

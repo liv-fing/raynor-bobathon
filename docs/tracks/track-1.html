@@ -1,0 +1,402 @@
+<div class="bubble-card track-1" id="card-1">
+  <div class="card-summary">
+    <div class="card-icon" aria-label="Architecture documentation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+      </svg>
+    </div>
+    <div class="card-text">
+      <div class="card-label">Lab 1</div>
+      <div class="card-title">Code Explanation &amp; Architecture Documentation</div>
+      <div class="card-desc">Use Bob to browse the application, initialize context with <code>/init</code>, analyze dependencies with the Understand Dashboard, generate an architecture overview, and produce an Entity Relationship Diagram.</div>
+      <div class="card-meta">
+        <span class="card-tag">~40 min</span>
+        <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+        <span class="mode-pill mode-pill--database">IBM i Database mode</span>
+        <span class="card-tag">PPi</span>
+      </div>
+    </div>
+    <div class="card-chevron" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+    </div>
+  </div>
+
+  <div class="card-detail">
+    <div class="card-detail-inner">
+      <div class="overview-video overview-video--small">
+        <div class="overview-video-title">Lab 1 Overview</div>
+        <video controls preload="metadata" playsinline>
+          <source src="video/lab1_overview.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <a class="overview-video-link" href="video/lab1_overview.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+      </div>
+
+      <div class="detail-intro"><strong>Lab goal:</strong> Automatically generate a living architecture document and ERD from the legacy FLGHT4nn codebase, with no manual reverse-engineering.</div>
+
+      <div class="info-box mb-l">
+        <strong>📦 IBM Bob Premium Package for i (PPi)</strong><br/>
+        Two features change how you work with large IBM i codebases:
+        <ul class="detail-list">
+          <li><strong><code>/init</code>:</strong> Scans your library once and creates a persistent AGENTS context file. Every future Bob session reads it automatically, so Bob already knows your source layout, compile conventions, and project-specific quirks without re-reading your code each time.</li>
+          <li><strong>Understand:</strong> Builds a persistent dependency map of your entire application. Bob doesn't have to feed source members to the AI. It queries the pre-built scan, so it can answer instantly about object inventory, inbound and outbound dependencies, signals, and usage.</li>
+        </ul>
+        <p class="mt-s"><strong>Why it matters:</strong> Bob works from structured metadata instead of re-reading hundreds of source members for every question. That makes IBM i modernization work more accurate and far less costly in Bob Coins. You get lower token usage, reliable dependency data, and shared metadata your whole team can use.</p>
+      </div>
+
+      <div class="use-cases">
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">1.1 — Browse the Application in the Object Browser</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">1.1 Walkthrough Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab1_1_browse.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab1_1_browse.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+            </div>
+            <p class="uc-desc">Explore the FLGHT4nn library structure before generating documentation. Before Bob documents the application, it helps to see what the application looks like to the people who use it. The screens are defined in display files, and their DDS source lives in the <code>QDDSSRCD</code> source file. Opening that folder and previewing a screen shows you the green-screen layouts of the app, so you understand what Bob will be explaining in the rest of this lab.</p>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Expand your library in the Object Browser</div>
+                  <div class="step-desc">In the IBM i sidebar, expand <strong>User Library List</strong> and <strong>Object Browser</strong>, then expand <strong>Source Files</strong>. From there, find the folder <code>QDDSSRCD</code>, which holds the source for the app’s green screens (the display files).</div>
+                  <div class="step-screenshot">
+                    <img src="img/expand.png" alt="Expanding the Object Browser filter and Source Files"/>
+                    <div class="step-screenshot-caption">Expand your library filter and Source Files in the Object Browser</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/search1.png" alt="Searching for QDDSSRCD in the Object Browser"/>
+                    <div class="step-screenshot-caption">Search for QDDSSRCD</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Browse source members and preview a display file</div>
+                  <div class="step-desc">Then navigate to <code>QDDSSRCD</code>, expand the folder, and open <code>FRS001DF</code>. Click <strong>Preview All</strong> on the first line to see the green-screen layout rendered visually.</div>
+                  <div class="step-screenshot">
+                    <img src="img/updated-search2.png" alt="Opening FRS001DF in QDDSSRCD and clicking Preview All"/>
+                    <div class="step-screenshot-caption">Open FRS001DF and click Preview All</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/prev.png" alt="Rendered preview of the FRS001DF screen"/>
+                    <div class="step-screenshot-caption">Rendered preview of FRS001DF</div>
+                  </div>
+                  <div class="info-box"><strong>Why this matters:</strong> The preview draws the screen straight from the DDS source. You don’t have to compile the display file (CRTDSPF) or run the program to see it. Nothing on the system changes. You can see what a screen looks like before you touch it.</div>
+                  <div class="info-box">💡 Try <code>FRS021DF</code> as well — this is the <strong>Flight Maintenance</strong> screen used in Lab 5.</div>
+                  <div class="step-screenshot">
+                    <img src="img/updated-search3.png" alt="Opening FRS021DF in QDDSSRCD and clicking Preview All"/>
+                    <div class="step-screenshot-caption">Open FRS021DF and click Preview All</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/prev3.png" alt="Rendered preview of the FRS021DF Flight Maintenance screen"/>
+                    <div class="step-screenshot-caption">Rendered preview of FRS021DF</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">1.2 — Initialize Bob's Context with <code>/init</code></div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">1.2 Walkthrough Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab1_2_init.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab1_2_init.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+            </div>
+            <div class="info-box mb-l"><strong>New in IBM Bob Premium Package for i:</strong> <code>/init</code> works with QSYS (library list), IFS, and local workspace projects. Running <code>/init</code> creates an <strong>AGENTS.md</strong> file that gives Bob lasting, project-specific knowledge of your codebase. That includes your source file layout, compile conventions, naming patterns, and key things to watch out for. Bob reads this file at the start of every session, so it doesn't have to rediscover your project each time. It already knows how your library is organized, what each source file contains, and where the pitfalls are.</div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Set your current library first</div>
+                  <div class="step-desc">In the <strong>Code for IBM i</strong> sidebar, expand <strong>User Library List</strong>. Right-click <code>FLGHT4nn</code> and select <strong>Set as Current Library</strong>.</div>
+                  <div class="warn-box">⚠️ Without a current library set, <code>/init</code> will prompt you to set one and stop. IBM-supplied system libraries (<code>QGPL</code>, <code>QTEMP</code>) cannot be used.</div>
+                  <div class="step-screenshot">
+                    <img src="img/currlib.png" alt="FLGHT4nn set as the Current Library in the User Library List"/>
+                    <div class="step-screenshot-caption">FLGHT4nn shows the Current Library badge in the User Library List</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+                  <div class="step-title">Run <code>/init</code></div>
+                  <div class="step-desc">
+                    <ol class="detail-list">
+                      <li>In the Bob chat panel on the right-hand side, check that the mode is set to <strong>IBM i Developer</strong> and the scope is set to <strong>Library List (QSYS)</strong>.</li>
+                      <li>Type <code>/init</code> in the chat box and press <strong>Enter</strong>.</li>
+                    </ol>
+                  </div>
+                  <div class="info-box">💡 If you don't see <strong>IBM i Developer</strong> mode, click the <strong>+</strong> button on the left side of the chat panel to add it.</div>
+                  <div class="step-screenshot">
+                    <img src="img/new-modes.png" alt="Add IBM i Developer mode using the + button on the left side of the chat panel"/>
+                  </div>
+                  <div class="info-box">💡 <strong>Tip: Slash commands.</strong> Anything that starts with <code>/</code> is a built-in Bob command. Typing <code>/</code> plus a command name tells Bob to run that action instead of treating it as a regular chat message.</div>
+                  <div class="step-screenshot">
+                    <img src="img/initc.png" alt="Running /init in the Bob chat in IBM i Developer mode with Library List scope"/>
+                    <div class="step-screenshot-caption">Run /init in IBM i Developer mode with Library List scope</div>
+                  </div>
+                  <div class="step-desc mt-s"><strong>What happens next:</strong> Bob scans your library and catalogs source files, member types, service programs, IWS web services, naming conventions, and database objects. It then:
+                    <ul class="detail-list">
+                      <li>Creates a <code>QBOBSRC</code> source physical file in <code>FLGHT4nn</code> (if one doesn't already exist)</li>
+                      <li>Writes an <code>AGENTS</code> member in Markdown format at <code>FLGHT4nn/QBOBSRC/AGENTS</code></li>
+                    </ul>
+                  </div>
+                  <div class="info-box"><strong>Note:</strong> Bob may pause and ask for your approval during the process. Click <strong>Approve</strong> each time to continue.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Explore the result</div>
+                  <div class="step-desc">Open the <strong>Object Browser</strong>, expand <code>FLGHT4nn</code> → <code>QBOBSRC</code>, and click <strong>agents.md</strong> to view the generated member. It contains IBM i–specific facts discovered directly from your source — compile conventions, legacy logical files to avoid, function key constants, and non-default compile parameters.</div>
+                  <div class="step-screenshot">
+                    <img src="img/ibm-i-icon-new.png" alt="IBM i icon in the Activity Bar"/>
+                    <div class="step-screenshot-caption">Click on the IBM i icon to see your Object Browser</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/checking.png" alt="Checking QBOBSRC in the Object Browser for the generated AGENTS member"/>
+                    <div class="step-screenshot-caption">Find QBOBSRC in the Object Browser and open agents.md</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="info-box">From this point on, every new Bob session in this library automatically reads <code>FLGHT4nn/QBOBSRC/AGENTS</code> and starts with full context about your application — no repeated setup required.</div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">1.3 — Understand: Application Map &amp; Dependency Analysis</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">1.3 Walkthrough Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab1_3_understand.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab1_3_understand.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+            </div>
+            <p class="uc-desc"><strong>New in IBM Bob Premium Package for i:</strong> The <strong>Understand Dashboard</strong> scans your IBM i library and builds a live dependency map of every program, file, service program, menu, and command. You get a full picture of how your application fits together without reading a single line of source code.</p>
+            <div class="info-box mb-l">💡 <strong>No setup required:</strong> Understand is already installed in the shared database library on your IBM i. You don't need to create or configure anything. Just use the existing installation to scan and view your assigned application (<code>FLGHT4nn</code>).</div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Open the Understand Dashboard</div>
+                  <div class="step-desc">In the Activity Bar, click the <strong>Understand</strong> icon. Alternatively, open the command palette with <code>Cmd+Shift+P</code> (macOS) or <code>Ctrl+Shift+P</code> (Windows/Linux), type <strong>"get started with understand"</strong>, and select <strong>IBM Bob Premium Package for i: Get Started with Understand</strong>.</div>
+                  <div class="step-screenshot">
+                    <img src="img/understand_icon.png" alt="Understand icon in the Bob Activity Bar"/>
+                    <div class="step-screenshot-caption">Click the Understand icon in the Activity Bar</div>
+                  </div>
+                  <div class="step-screenshot"><img src="img/understand_command_palette.png" alt="Command palette showing Get Started with Understand option"/><div class="step-screenshot-caption">Type "get started with understand" in the command palette and select the IBM Bob Premium Package for i option</div></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Verify Understand Component</div>
+                  <div class="step-desc">Look at the <strong>Understand component</strong> card at the top of the dashboard:</div>
+                  <div class="step-desc mt-s">• If it shows <strong class="badge badge--green">● Installed</strong>, the shared backend is ready — you can skip directly to Step 3.<br/>• If it shows <strong>Not installed</strong>, click <strong>Install Understand</strong> and click <strong>Proceed</strong> on the confirmation popup to use the default settings.</div>
+                  <div class="info-box">💡 <strong>Note:</strong> For this step if you cannot install, enter <code>UNDERLIB</code> inside the <strong>Change Install Library</strong> option.</div>
+                  <div class="step-screenshot">
+                    <img src="img/udl.png" alt="Understand overview showing the component status and Install Understand button"/>
+                    <div class="step-screenshot-caption">Verify the component shows Installed, or click Install Understand if needed</div>
+                  </div>
+                  <div class="step-screenshot step-screenshot--xs">
+                    <img src="img/pop.png" alt="Understand Installation confirmation pop up with Proceed button"/>
+                    <div class="step-screenshot-caption">Click Proceed if prompted to confirm the installation</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Add and Scan Your Application</div>
+                  <div class="step-desc">If your application is not already listed, click <strong>+ Add application</strong>. In the dialog, set the application name to <code>FLGHT4nn</code>, select your assigned library <code>FLGHT4nn</code>, click <strong>+ Add</strong>, and click <strong>Add application</strong>. Then click <strong>Scan</strong>. The scan takes about 30–60 seconds.</div>
+                  <div class="step-screenshot">
+                    <img src="img/clickaddapp.png" alt="Click Add application in the Understand Dashboard"/>
+                    <div class="step-screenshot-caption">Click + Add application</div>
+                  </div>
+                  <div class="info-box">💡 If you do not see the <strong>Add application</strong> option, you will need to click on the <strong>Applications</strong> tab, then click <strong>Add application</strong> from there.</div>
+                  <div class="step-screenshot">
+                    <img src="img/add-application.png" alt="Click Applications tab then Add Application in Understand Dashboard"/>
+                    <div class="step-screenshot-caption">Click Applications tab then Add Application if not visible</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/addapp.png" alt="Add application form with the FLGHT4nn library selected"/>
+                    <div class="step-screenshot-caption">Select FLGHT4nn, click + Add, then click Add application</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/scan.png" alt="Scan button for the new application in Understand"/>
+                    <div class="step-screenshot-caption">Click Scan on your application card</div>
+                  </div>
+                  <div class="info-box">If an application named <code>FLGHT4nn</code> already exists and shows <strong>SCANNED</strong>, you can skip directly to Step 4.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Explore the application inventory</div>
+                  <div class="step-desc">Once the scan completes, the dashboard shows a summary of every object in the application. Review the inventory and answer these questions — the numbers are shown directly on the dashboard:</div>
+                  <table class="data-table">
+                    <thead><tr>
+                      <th>Question</th>
+                      <th>Where to look</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr><td>How many programs are there?</td><td>Objects panel — <code>PGM</code> row</td></tr>
+                      <tr><td>How many are OPM (legacy RPG/CL) vs ILE?</td><td>Objects panel — OPM/ILE column</td></tr>
+                      <tr><td>How many physical files (tables)?</td><td>Objects panel — <code>FILE / PF</code> row</td></tr>
+                      <tr><td>Are there any service programs?</td><td>Objects panel — <code>SRVPGM</code> row</td></tr>
+                      <tr><td>Is there any dynamic SQL?</td><td>Insight panel — Dynamic SQL risks</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="info-box">💡 <strong>What you should find for FLGHT4nn:</strong> ~42 programs (39 OPM, 3 ILE), 15 physical files, 6 ILE service programs (the REST API layer), and 0 dynamic SQL objects. These numbers confirm this is a classic OPM RPG application with a modern REST layer added on top.</div>
+                  <div class="step-screenshot"><img src="img/understand3.png" alt="Understand Dashboard application inventory"/></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">Identify the most referenced objects</div>
+                  <div class="step-desc">In the <strong>Insights</strong> tab, explore the <strong>Most referenced objects</strong> list. It shows which objects have the most inbound dependencies — these are your highest change-risk objects. Note which types of objects appear at the top and what that tells you about where the application's core data dependencies lie.</div>
+                  <div class="step-screenshot"><img src="img/insights-tabb.png" alt="Most referenced objects in Understand Insights tab"/></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">6</div>
+                <div class="step-body">
+                  <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+                  <div class="step-title">Ask Bob more about the application</div>
+                  <div class="step-desc">Verify that you are in <strong>IBM i Developer</strong> mode, set the scope to your library list, and ask:</div>
+                  <div class="step-prompt"><pre>What are the high-level functional areas of FLGHT4nn?</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s">Bob activates the <strong>understand-app-overview</strong> skill and uses the Understand scan data to return an application overview — functional areas, key programs, and architecture diagrams — without reading individual source members.</div>
+                  <div class="step-screenshot"><img src="img/verifyidevv.png" alt="Bob answering the high-level functional areas question using Understand"/></div>
+                </div>
+              </div>
+            </div>
+            <div class="info-box mt-m">💡 <strong>Tip:</strong> The <strong>Understand</strong> component and <strong>Documentation</strong> (IBM i Documentation RAG-based tool) can be leveraged across all other steps and labs (such as Documentation, Refactoring, and Testing). Make sure to enable both <strong>Documentation</strong> and <strong>Understand</strong> in the <strong>Permissions</strong> menu for each Bob Task (chat) to fully leverage these capabilities.</div>
+            <div class="step-screenshot"><img src="img/enable-permissions.png" alt="Enable Documentation and Understand permissions in Bob chat"/></div>
+            <div class="info-box">✅ <strong>What Understand tells you in under 5 minutes:</strong> Map programs, files and dependencies. Find the most referenced objects, reveal dependencies, and review dynamic SQL, triggers and foreign keys.</div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">1.4 — Generate an Architecture Explanation with Bob</div>
+            <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">1.4 &amp; 1.5 Walkthrough Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab1_4_5_architecture_erd.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab1_4_5_architecture_erd.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+              <div class="info-box">Note: this video includes both step 1.4 and step 1.5.</div>
+            </div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-desc">Verify that you are in <strong>IBM i Developer</strong> mode. Click the <strong>+ (Scope) button</strong> and select <strong>(QSYS) Library List</strong> as the context scope. Make sure <code>FLGHT4nn</code> is in the library list.</div>
+                  <div class="step-prompt"><pre>Generate a comprehensive architecture overview of the FLGHT4nn application in QSYS in Markdown format. Include a high-level description, the main program flows, key programs and their roles, a Mermaid architecture diagram, and a summary of the database tables used.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc">Bob will analyze the programs, source members, and database files and return a structured Markdown document. Review the output — notice how it identifies the menu-driven architecture, the core transaction programs, and the underlying database schema.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Now have Bob save it</div>
+                  <div class="step-prompt"><pre>Save this output to /home/ITZUSER/FLGHT4nn_ARCHITECTURE.md on the IBM i.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">1.5 — Generate an Entity Relationship Diagram</div>
+            <span class="mode-pill mode-pill--database">IBM i Database mode</span>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">1.4 &amp; 1.5 Walkthrough Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab1_4_5_architecture_erd.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab1_4_5_architecture_erd.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+              <div class="info-box">Note: this video includes both step 1.4 and step 1.5.</div>
+            </div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-desc">Switch to <strong>IBM i Database</strong> mode using the mode selector. Type the slash command below so <code>/erd</code> is highlighted in the Bob chat.</div>
+                  <div class="step-prompt"><pre>/erd FLGHT4nn add this to FLGHT4nn_ARCHITECTURE.md</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-screenshot"><img src="img/ibmdb.png" alt="IBM i Database mode with the /erd command"/></div>
+                  <div class="step-screenshot"><img src="img/erd-addtoarch.png" alt="Generated Mermaid ERD added to the architecture document"/></div>
+                  <div class="info-box">Bob will introspect the physical files (FLIGHTS, ORDERS, CUSTOMERS, AGENTS, etc.) and generate a Mermaid ERD. Key relationships: ORDERS links to FLIGHTS, CUSTOMERS, and AGENTS; FLIGHTS references FRCITY and TOCITY. Copy the ERD to your architecture document.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Preview your FLGHT4nn_ARCHITECTURE.md</div>
+                  <div class="step-desc">In the <strong>IFS Browser</strong>, locate <code>FLGHT4nn_ARCHITECTURE.md</code> at <code>/home/ITZUSER/FLGHT4nn_ARCHITECTURE.md</code> and open it. Use the <strong>Preview</strong> button in the editor toolbar to render the Markdown side-by-side with the source.</div>
+                  <div class="step-screenshot"><img src="img/open-arch.png" alt="Opening FLGHT4nn_ARCHITECTURE.md in the IFS Browser"/></div>
+                  <div class="info-box">💡 Right-click on the <code>.md</code> file when it is open and click <strong>Preview</strong> to preview it.</div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 1 Wrap-Up</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="overview-video">
+              <div class="overview-video-title">Lab 1 Recap Video</div>
+              <video controls preload="metadata" playsinline>
+                <source src="video/lab1_recap.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <a class="overview-video-link" href="video/lab1_recap.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+            </div>
+            <p class="uc-desc">In this lab you explored the FLGHT4nn codebase, initialized Bob's persistent context with <code>/init</code>, mapped the full application dependency graph using Understand, and generated an architecture overview and ERD. Bob now has everything it needs to reason about your application in every subsequent lab — without re-reading source each time.</p>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,953 @@
+<div class="bubble-card track-7" id="card-7">
+  <div class="card-summary">
+    <div class="card-icon" aria-label="React app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--c7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="2"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke-dasharray="4 2"/>
+      </svg>
+    </div>
+    <div class="card-text">
+      <div class="card-label">Lab 4</div>
+      <div class="card-title">Generate a React Carbon App from a Green Screen</div>
+      <div class="card-desc">Use Bob in IBM i Developer mode to analyze the FLIGHT400 5250 screen and generate a modern React web application styled with IBM Carbon, running directly on IBM i PASE.</div>
+      <div class="card-meta">
+        <span class="card-tag">~30 min</span>
+        <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+      </div>
+    </div>
+    <div class="card-chevron" aria-hidden="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+    </div>
+  </div>
+
+  <div class="card-detail">
+    <div class="card-detail-inner">
+      <div class="overview-video">
+        <div class="overview-video-title">Lab 4 Overview &amp; Step by Step</div>
+        <video controls preload="metadata" playsinline>
+          <source src="video/lab4_overview_steps.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <a class="overview-video-link" href="video/lab4_overview_steps.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+        <div class="info-box">Note: this video includes all the steps for the lab as well.</div>
+      </div>
+
+      <div class="detail-intro">Use Bob to analyze the FLIGHT400 <em>Create Order</em> 5250 screen and generate a full React 18 + Vite app styled with IBM Carbon, running natively in IBM i PASE. It takes about 30 minutes.</div>
+
+      <div class="use-cases">
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">4.1 — Open the 5250 Green Screen in Bob</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">Bob has a built-in 5250 terminal that uses your existing IBM i connection. There is nothing to install, no extra SSH command, and it works the same on Windows and macOS.</p>
+            <div class="info-box">💡 If the 5250 emulator doesn't work for you, don't worry. Just keep going. You can complete the rest of the lab without it. It is only here to show you the existing green-screen application before we modernize it.</div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Open the 5250 terminal in Bob</div>
+                  <div class="step-desc">Make sure Bob is still connected to your IBM i. In the bottom status bar, hover over <strong>ibm i ae primary</strong> and click <strong>Terminals</strong>. When you see the prompt <strong>Select a terminal type</strong> at the top of the window, choose <strong>5250</strong>. You should see the IBM i <strong>Sign On</strong> screen.</div>
+                  <div class="step-screenshot">
+                    <img src="img/hover-click-terminals.png" alt="Hovering over ibm i ae primary in the status bar and clicking Terminals"/>
+                    <div class="step-screenshot-caption">Hover over <strong>ibm i ae primary</strong> in the status bar, then click <strong>Terminals</strong></div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/choose5250.png" alt="Select a terminal type prompt with PASE and 5250 options"/>
+                    <div class="step-screenshot-caption">Choose <strong>5250</strong> (not PASE)</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/5250login.png" alt="IBM i Sign On screen in the Bob 5250 terminal"/>
+                    <div class="step-screenshot-caption">Confirm you see the Sign On screen</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Log in to the 5250 terminal</div>
+                  <div class="step-desc">On the Sign On screen, type the same <strong>username</strong> you have been using. Press <strong>Tab</strong> to move to the next field, which is <strong>Password</strong>. Type the password your instructor gave you, then press <strong>Enter</strong>. You will land on the <strong>main menu</strong>.</div>
+                  <div class="step-screenshot">
+                    <img src="img/5250user.png" alt="Sign On screen with the user name entered"/>
+                    <div class="step-screenshot-caption">Enter your username, then press <strong>Tab</strong></div>
+                  </div>
+                  <div class="info-box">💡 Your password is hidden as you type, so you won't see any characters on the screen. That's normal, but it makes typos easy to miss. We recommend copying the password and pasting it in once you press <strong>Tab</strong> after your username. Paste with <strong>Command+V</strong> on a Mac or <strong>Ctrl+V</strong> on Windows.</div>
+                  <div class="step-screenshot">
+                    <img src="img/menuscreen.png" alt="IBM i Main Menu"/>
+                    <div class="step-screenshot-caption">Press <strong>Enter</strong> after your password and you'll land on the main menu</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Add your library</div>
+                  <div class="step-desc">At the IBM i Main Menu, type the following command on the command line and press <strong>Enter</strong> to add the <strong>FLGHT4nn</strong> library to your session's library list. You should then see the message <strong>Library FLGHT4nn added to library list.</strong></div>
+                  <div class="step-prompt"><pre>ADDLIBLE FLGHT4nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-screenshot">
+                    <img src="img/5250-com1.png" alt="ADDLIBLE command typed on the Main Menu command line"/>
+                    <div class="step-screenshot-caption">Enter the command</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/flghtadded.png" alt="Message: Library FLGHT4nn added to library list"/>
+                    <div class="step-screenshot-caption">Confirm the library was added</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Launch the program</div>
+                  <div class="step-desc">On the command line, type the following command and press <strong>Enter</strong> to launch the Flight Maintenance program directly.</div>
+                  <div class="step-prompt"><pre>CALL FLGHT4nn/FRS021</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-screenshot">
+                    <img src="img/entercom2.png" alt="CALL FLGHT4nn/FRS021 typed on the Main Menu command line"/>
+                    <div class="step-screenshot-caption">Enter the command</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/flightmatscreen.png" alt="Flight Maintenance System - Flight Schedule screen"/>
+                    <div class="step-screenshot-caption">Confirm you see the Flight Maintenance screen</div>
+                  </div>
+                  <div class="warn-box">⚠️ When finished, exit the 5250 screen by pressing <strong>F3</strong>.</div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">4.2 — Create a Helper Skill (Sharpen Your Skill)</div>
+            <span class="mode-pill mode-pill--agent">Agent mode</span>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">Before generating the React app, give Bob extra context about running React + Vite on IBM i PASE by creating a helper Skill.</p>
+            <div class="info-box">💡 <strong>What is a skill?</strong> A skill is a reusable set of instructions, saved in a <code>SKILL.md</code> file, that teaches Bob a specialized, repeatable workflow. Instead of explaining the same steps in every prompt, you give Bob the skill once and it follows it whenever the skill applies. This skill teaches Bob how to build and run a React + Vite app on IBM i PASE, including the IBM i-specific fixes that would otherwise break the build.</div>
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Open a new task in Agent mode</div>
+                  <div class="step-desc">In Agent mode, click the <strong>+</strong> button (top right) and select <strong>Local Workspace</strong> as the task context.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Copy the skill text and create the skill</div>
+                  <div class="step-desc">Expand the box below to reveal the skill text and click <strong>Copy</strong>. Paste it into the Bob chat, then add this instruction and send:</div>
+                  <div class="step-prompt"><pre>Create a global skill from the pasted text.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <details class="skill-details">
+                    <summary>Show skill text</summary>
+                    <div class="step-prompt"><pre>---
+name: ibmi-react-vite
+description: &gt;
+  Use when the user wants to scaffold, build, or run a React + Vite application
+  in the IBM i PASE IFS environment. Covers creating the project, installing
+  Carbon Design System (@carbon/react), patching esbuild for os400 ppc64 BE,
+  configuring SCSS themes, and producing a clean production build. Activate
+  whenever the user mentions "React on IBM i", "Vite on IBM i", "PASE frontend",
+  "Carbon React on IBM i", or hits esbuild platform errors on os400.
+---
+
+# React + Vite on IBM i PASE
+
+This skill guides every step of building a React 18 + Vite 4 single-page application
+inside PASE on IBM i (os400, ppc64 BE). Follow the steps in order; each section calls
+out the exact command, the reason it is needed, and the gotchas that will otherwise
+silently break the build or hang the PASE execution channel.
+
+---
+
+## 0 — Gather requirements first
+
+Before writing any files use `ask_followup_question` to confirm:
+
+1. **Screen / page name** — becomes the project directory and Vite `&lt;screen-name&gt;`.
+   Must be lowercase-kebab (e.g. `create-order`, `flight-list`).
+2. **Target IFS path** — default is `$HOME/flight400-frontend-apps/&lt;screen-name&gt;/`.
+   Confirm the parent directory exists or create it with `mkdir -p`.
+3. **Carbon version wanted** — default `@carbon/react ^1.x` (v1 = Carbon 11).
+4. **Theme** — default `g100` (dark). Other options: `white`, `g10`, `g90`.
+5. **Dev-server port** — default `3000`; choose one that is not already in use on the IBM i.
+
+---
+
+## 1 — Check the environment
+
+IBM i PASE does **not** add `/QOpenSys/pkgs/bin` to PATH automatically. Always use
+fully-qualified paths and never assume `node`, `npm`, or `npx` are on PATH.
+
+```bash
+# /QOpenSys/pkgs/bin/node and /QOpenSys/pkgs/bin/npm are version-agnostic symlinks
+# created automatically when any versioned package is installed
+# (nodejs18, nodejs20, nodejs22, nodejs24 …).
+/QOpenSys/pkgs/bin/node --version   # must be &gt;= 18
+/QOpenSys/pkgs/bin/npm  --version   # must be &gt;= 9
+```
+
+Run this with `execute_pase_command`. If `/QOpenSys/pkgs/bin/node` is missing, Node
+is not installed. Ask the user to install a versioned package — `yum install` does
+**not** have a generic `nodejs` meta-package on IBM i; they must pick a specific
+version (e.g. `yum install nodejs22.ppc64`). Available versions can be listed with:
+
+```bash
+yum search nodejs
+```
+
+Choose the highest available version that is &gt;= 18 (nodejs18, nodejs20, nodejs22,
+nodejs24 …). Installing any of these creates the `/QOpenSys/pkgs/bin/node` and
+`/QOpenSys/pkgs/bin/npm` symlinks automatically.
+
+&gt; **Symptom: `node: No such file or directory`** — This means PATH inheritance is
+&gt; broken, not that Node is missing. Fix PATH once in every wrapper script rather than
+&gt; modifying installed package files.
+
+---
+
+## 2 — Scaffold with Vite (Non-Interactive)
+
+&gt; **CRITICAL Gotcha — Interactive prompt hangs PASE execution:**
+&gt; If the target folder exists or contains files, `npm create vite@4` stops and asks
+&gt; `Target directory is not empty. Remove existing files and continue? (y/N)`. Because PASE
+&gt; tool execution has no TTY interactive input, this **freezes the agent indefinitely**.
+&gt; Always ensure the directory is clear or supply non-interactive arguments:
+
+```bash
+cd &lt;parent-dir&gt;
+rm -rf &lt;screen-name&gt;
+npm create vite@4 &lt;screen-name&gt; -- --template react
+```
+
+Accept the defaults — do **not** install yet.
+
+---
+
+## 3 — Write `package.json` (all deps in one shot)
+
+Overwrite the generated `package.json` with the full dependency list before installing,
+so a single `npm install` fetches everything:
+
+```json
+{
+  "name": "&lt;screen-name&gt;",
+  "private": true,
+  "version": "1.0.0",
+  "description": "&lt;description&gt;",
+  "type": "module",
+  "scripts": {
+    "dev":     "ESBUILD_BINARY_PATH=$(node -e \"process.stdout.write(require.resolve('esbuild-wasm/bin/esbuild'))\") vite --host 0.0.0.0 --port &lt;port&gt;",
+    "build":   "ESBUILD_BINARY_PATH=$(node -e \"process.stdout.write(require.resolve('esbuild-wasm/bin/esbuild'))\") vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "@carbon/icons-react": "^11.0.0",
+    "@carbon/react": "^1.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sass": "^1.63.6"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^4.0.3",
+    "esbuild-wasm": "^0.18.20",
+    "vite": "^4.4.5"
+  }
+}
+```
+
+Key points:
+- `esbuild-wasm` **must** be a devDependency — it is the WASM-based fallback for
+  the native esbuild binary that does not exist on os400 ppc64 BE.
+- Use `process.stdout.write(...)` **without** `xargs` in scripts — `xargs` can
+  introduce unexpected whitespace or cause the command substitution to freeze in PASE.
+- `sass` is required for Carbon SCSS compilation.
+- The `dev` and `build` scripts set `ESBUILD_BINARY_PATH` via command substitution.
+  This covers the Vite *transform* pipeline, but **not** Vite's internal
+  config-bundling step — see Step 5 for the patch that fixes the remaining gap.
+
+---
+
+## 4 — Install dependencies
+
+```bash
+cd &lt;project-dir&gt;
+npm install --ignore-scripts
+```
+
+Always pass `--ignore-scripts`. Without it, esbuild's own `postinstall` tries to
+download a native ppc64 BE binary, which either fails or hangs indefinitely on os400.
+
+---
+
+## 5 — Patch esbuild for os400 (CRITICAL — never skip)
+
+This is the single most important step. Vite 4 uses esbuild internally to **bundle
+its own `vite.config.js`** before the `ESBUILD_BINARY_PATH` env var is evaluated.
+Without this patch every build fails with:
+
+```
+Error: Unsupported platform: os400 ppc64 BE
+```
+
+### Why the env var alone is not enough
+
+`esbuild/lib/main.js` reads `ESBUILD_BINARY_PATH` at module-load time:
+
+```js
+var ESBUILD_BINARY_PATH = process.env.ESBUILD_BINARY_PATH || ESBUILD_BINARY_PATH;
+```
+
+The right-hand `ESBUILD_BINARY_PATH` is a **compile-time constant** that esbuild
+injects into its own bundle. For the npm package it resolves to `undefined`. When
+Vite loads esbuild to bundle the config file, the env var set in the shell does
+not survive into the Node.js module scope, so `ESBUILD_BINARY_PATH` stays
+`undefined`, esbuild falls through to the platform lookup, and throws for `os400`.
+
+### The fix — write and run `patch-esbuild.cjs`
+
+Write this file to the project root with `write_stream_file`, then run it once:
+
+```js
+// patch-esbuild.cjs  — re-run after every npm install
+'use strict';
+const fs = require('fs');
+const wasmPath = require.resolve('esbuild-wasm/bin/esbuild');
+const mainPath = require.resolve('esbuild/lib/main.js');
+let src = fs.readFileSync(mainPath, 'utf8');
+const OLD = 'var ESBUILD_BINARY_PATH = process.env.ESBUILD_BINARY_PATH || ESBUILD_BINARY_PATH;';
+const NEW =
+  `var ESBUILD_BINARY_PATH = process.env.ESBUILD_BINARY_PATH || ` +
+  `(require('os').platform() === 'os400' ? '${wasmPath}' : ESBUILD_BINARY_PATH);`;
+if (src.includes(OLD)) {
+  fs.writeFileSync(mainPath, src.replace(OLD, NEW));
+  console.log('esbuild patched for os400 -&gt;', wasmPath);
+} else {
+  console.log('pattern not found — already patched or esbuild version changed');
+}
+```
+
+Run it:
+
+```bash
+node patch-esbuild.cjs
+```
+
+Verify the patch applied cleanly:
+
+```bash
+node -e "require('./node_modules/esbuild/lib/main.js'); console.log('esbuild OK')"
+```
+
+&gt; **Re-run `node patch-esbuild.cjs` after every `npm install` or `npm ci`**
+&gt; that regenerates `node_modules`, and after any esbuild version bump.
+&gt; Do NOT add it to `postinstall` in `package.json` — `--ignore-scripts` would
+&gt; prevent it from running and the failure would be silent.
+
+---
+
+## 6 — Write `vite.config.js`
+
+```js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  plugins: [react()],
+
+  server:  { host: '0.0.0.0', port: &lt;port&gt; },
+  preview: { host: '0.0.0.0', port: 4173 },
+
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // Let Sass resolve bare @use '@carbon/*' paths from node_modules
+        loadPaths: [path.resolve(__dirname, 'node_modules')],
+        // Suppress Sass 1.x deprecation noise from Carbon internals
+        quietDeps: true,
+        silenceDeprecations: [
+          'color-functions',
+          'global-builtin',
+          'import',
+          'legacy-js-api',
+        ],
+      },
+    },
+  },
+
+  build: {
+    target: 'es2020',
+    sourcemap: true,
+    rollupOptions: {
+      output: {
+        // Split Carbon into its own chunks for better browser cache utilization
+        manualChunks: {
+          carbon: ['@carbon/react'],
+          icons:  ['@carbon/icons-react'],
+        },
+      },
+    },
+  },
+});
+```
+
+Key points:
+- `host: '0.0.0.0'` is required so the dev server is reachable from outside the
+  IBM i partition (e.g. a developer's browser on the LAN).
+- `loadPaths` lets the SCSS compiler find `@carbon/*` without needing `~` tildes.
+- Do **not** include `'mixed-decls'` in `silenceDeprecations` — it was removed from
+  Sass and listing it produces its own warning.
+
+---
+
+## 7 — Carbon Theme Configuration &amp; Dark Mode Gotchas
+
+### A. SCSS Theme Entry (`src/styles/theme.scss`)
+
+```scss
+// ── 1. Set theme BEFORE importing component styles (order is mandatory) ──────
+@use '@carbon/react/scss/themes' as themes;
+@use '@carbon/react/scss/theme' with (
+  $theme: themes.$g100   // swap for $white / $g10 / $g90 as needed
+);
+
+// ── 2. All Carbon component styles ───────────────────────────────────────────
+@use '@carbon/react/scss/components';
+
+// ── 3. Carbon grid / layout utilities ────────────────────────────────────────
+@use '@carbon/react/scss/grid';
+
+// ── App-level resets &amp; Dark theme background enforcement ─────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #161616 !important;
+  color: #f4f4f4 !important;
+  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.cds--content {
+  background-color: #161616 !important;
+  color: #f4f4f4 !important;
+}
+
+.cds--header {
+  background-color: #161616 !important;
+  border-bottom: 1px solid #393939 !important;
+}
+
+.cds--tile {
+  background-color: #262626 !important;
+}
+```
+
+**Critical ordering rule:** `@use '@carbon/react/scss/theme' with ($theme: ...)` must
+appear **before** `@use '@carbon/react/scss/components'`. Reversing the order silently
+falls back to the white theme regardless of the `$theme` value.
+
+&gt; **Dark mode note:** For `g100` / `g90` themes, adding explicit hex overrides for
+&gt; `background-color` and `color` (with `!important`) prevents browser-default white
+&gt; backgrounds from bleeding through during initial paint or when Carbon's CSS variables
+&gt; are not yet resolved. `color-scheme: dark` also signals the browser to render native
+&gt; controls (scrollbars, form inputs) in dark style.
+
+Then import this file as the **first** import in `src/main.jsx`:
+
+```jsx
+import './styles/theme.scss';  // MUST be first
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+// ...
+```
+
+### B. Wrap App in Carbon `&lt;Theme&gt;` (`src/App.jsx`)
+
+SCSS compilation sets Carbon variable defaults, but UI components require React Context
+to inherit tokens cleanly. Always wrap the root component in `&lt;Theme&gt;`:
+
+```jsx
+import React from 'react';
+import { Theme } from '@carbon/react';
+import ScreenName from './ScreenName.jsx';
+
+export default function App() {
+  return (
+    &lt;Theme theme="g100"&gt;
+      &lt;ScreenName /&gt;
+    &lt;/Theme&gt;
+  );
+}
+```
+
+This ensures Carbon components receive the correct design tokens via React context,
+not just CSS variable inheritance.
+
+---
+
+## 8 — Carbon Component and Icon Gotchas
+
+Carbon exports are case-sensitive. A wrong name causes a hard Rollup build error.
+
+### Non-existent component exports
+
+| What you might write | Correct alternative |
+|---|---|
+| `&lt;Divider /&gt;` from `@carbon/react` | Does **not** exist in Carbon 11 — use `&lt;hr className="cds--divider" /&gt;` or a CSS border utility |
+
+### Non-existent icon exports
+
+| What you might guess | Correct export name |
+|---|---|
+| `Airplane`  | `Plane`              |
+| `Refresh`   | `Renew`              |
+| `Users`     | `UserMultiple` or `UserAvatar` |
+| `Check`     | `Checkmark` or `CheckmarkFilled` |
+| `Airport`   | `AirlineManageGates` |
+
+Run this snippet to discover correct icon names before writing any import:
+
+```bash
+node -e "
+const icons = require('./node_modules/@carbon/icons-react/es/index.js');
+const names = Object.keys(icons);
+['plane','air','user','refresh','renew','check','location','flight'].forEach(term =&gt;
+  console.log(term + ':', names.filter(n =&gt; n.toLowerCase().includes(term)).slice(0,6).join(', '))
+);
+"
+```
+
+Always verify before writing the import statement.
+
+---
+
+## 9 — Clean up Vite boilerplate
+
+Remove generated files that conflict with the Carbon-based layout:
+
+```bash
+rm -f src/index.css src/App.css src/assets/react.svg public/vite.svg
+```
+
+Update `index.html`: change `&lt;title&gt;` to match the screen name and remove the
+`public/vite.svg` favicon reference.
+
+---
+
+## 10 — Run the build
+
+```bash
+npm run build
+```
+
+A successful build looks like:
+
+```
+✓ 937 modules transformed.
+dist/index.html                   0.81 kB │ gzip:   0.44 kB
+dist/assets/index-2a7de2f0.css  804.15 kB │ gzip:  86.66 kB
+dist/assets/index-ec2d7c0d.js    13.33 kB │ gzip:   4.94 kB
+dist/assets/icons-08a3885d.js    18.44 kB │ gzip:   4.08 kB
+dist/assets/carbon-ccf7f292.js  413.64 kB │ gzip: 131.92 kB
+✓ built in ~24s
+```
+
+---
+
+## 11 — Start the dev server in the background (Non-Blocking)
+
+&gt; **CRITICAL — Do NOT use `nohup npm run dev &lt; /dev/null &amp;` on IBM i PASE.**
+&gt;
+&gt; Although this pattern works on Linux, it **silently fails or causes tool cancellation**
+&gt; on IBM i PASE. The root cause: `npm run dev` spawns a subshell to evaluate the
+&gt; `ESBUILD_BINARY_PATH=$(node -e "...")` command substitution inside `package.json`.
+&gt; That subshell is **not** a child of the `nohup` process and does not inherit the
+&gt; `&lt; /dev/null` stdin redirect — its stdin stays tied to the PASE SSH pipe,
+&gt; keeping the execution channel open. Bob's tool runner detects the hanging pipe
+&gt; and cancels the call.
+
+### The correct pattern: `start-dev.sh`
+
+Always create a `start-dev.sh` launcher script in the project root. It resolves
+`ESBUILD_BINARY_PATH` **before** forking, then calls `node_modules/.bin/vite`
+directly — bypassing `npm run` and its subshell entirely.
+
+Write these three files with `write_stream_file`.
+
+**`build.sh`** — one-shot production build:
+
+```sh
+#!/bin/sh
+# build.sh — Production build wrapper for IBM i PASE
+export PATH=/QOpenSys/pkgs/bin:/QOpenSys/usr/bin:/usr/bin:/bin
+cd /home/&lt;USER&gt;/flight400-frontend-apps/&lt;screen-name&gt;
+export ESBUILD_BINARY_PATH=$(/QOpenSys/pkgs/bin/node \
+  -e "process.stdout.write(require.resolve('esbuild-wasm/bin/esbuild'))")
+/QOpenSys/pkgs/bin/node ./node_modules/.bin/vite build
+```
+
+**`dev.sh`** — foreground dev server (used with `nohup … &amp;` by the caller):
+
+```sh
+#!/bin/sh
+# dev.sh — Vite dev server for IBM i PASE (run via: nohup bash dev.sh &gt; /tmp/vite-dev.log 2&gt;&amp;1 &amp;)
+export PATH=/QOpenSys/pkgs/bin:/QOpenSys/usr/bin:/usr/bin:/bin
+cd /home/&lt;USER&gt;/flight400-frontend-apps/&lt;screen-name&gt;
+export ESBUILD_BINARY_PATH=$(/QOpenSys/pkgs/bin/node \
+  -e "process.stdout.write(require.resolve('esbuild-wasm/bin/esbuild'))")
+exec ./node_modules/.bin/vite --host 0.0.0.0 --port &lt;port&gt;
+```
+
+**`start-dev.sh`** — non-blocking launcher (Bob uses this to start the server as an agent action):
+
+```sh
+#!/bin/sh
+# start-dev.sh — Non-blocking Vite dev server launcher for IBM i PASE
+# Re-run this script any time you need to restart the dev server.
+export PATH=/QOpenSys/pkgs/bin:/QOpenSys/usr/bin:/usr/bin:/bin
+cd /home/&lt;USER&gt;/flight400-frontend-apps/&lt;screen-name&gt;
+export ESBUILD_BINARY_PATH=$(/QOpenSys/pkgs/bin/node \
+  -e "process.stdout.write(require.resolve('esbuild-wasm/bin/esbuild'))")
+nohup ./node_modules/.bin/vite --host 0.0.0.0 --port &lt;port&gt; \
+  &gt; /tmp/vite-&lt;screen-name&gt;.log 2&gt;&amp;1 &amp;
+echo $! &gt; /tmp/vite-&lt;screen-name&gt;.pid
+echo "Started PID=$(cat /tmp/vite-&lt;screen-name&gt;.pid)"
+```
+
+Make all scripts executable:
+
+```bash
+chmod +x build.sh dev.sh start-dev.sh
+```
+
+**To build:** run `build.sh` directly or via Bob:
+
+```bash
+/QOpenSys/pkgs/bin/bash build.sh
+```
+
+**To start dev server** (background, non-blocking):
+
+```bash
+nohup /QOpenSys/pkgs/bin/bash dev.sh &gt; /tmp/vite-dev.log 2&gt;&amp;1 &amp;
+```
+
+Or ask Bob to run `start-dev.sh` — it handles the `nohup` internally.
+
+Check the server came up:
+
+```bash
+sleep 4 &amp;&amp; cat /tmp/vite-&lt;screen-name&gt;.log
+```
+
+A successful start looks like:
+
+```
+  VITE v4.5.x  ready in 2999 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: http://10.3.4.2:3000/
+```
+
+&gt; **Port conflict:** If ports 3000–3002 are already in use, Vite auto-increments
+&gt; (3001, 3002, 3003 …). Always check the log for the actual bound port and use
+&gt; that in the final URL you report to the user.
+
+### Why this works where `npm run dev &lt; /dev/null &amp;` does not
+
+| Approach | Stdin behavior | Safe? |
+|---|---|---|
+| `nohup npm run dev &lt; /dev/null &amp;` | `npm` gets `/dev/null`, but its **subshell** for `$(node -e ...)` inherits the original PASE pipe | ❌ Hangs / canceled |
+| `start-dev.sh` with pre-resolved `ESBUILD_BINARY_PATH` + direct `./node_modules/.bin/vite` | No subshell at fork time; `nohup` fully detaches | ✅ Reliable |
+
+### Managing the running server
+
+```bash
+# Check if still running
+kill -0 $(cat /tmp/vite-&lt;screen-name&gt;.pid) 2&gt;/dev/null &amp;&amp; echo "running" || echo "stopped"
+
+# Tail live logs
+tail -f /tmp/vite-&lt;screen-name&gt;.log
+
+# Stop the server
+kill $(cat /tmp/vite-&lt;screen-name&gt;.pid)
+```
+
+---
+
+## PASE Execution Best Practices Quick-Reference
+
+| Problem / Trap | Root Cause | Solution |
+|---|---|---|
+| **PASE command hangs on `npm create`** | Interactive prompt when directory exists | Always run `rm -rf &lt;dir&gt;` before `npm create` |
+| **`nohup npm run dev &amp;` gets canceled** | `npm run` subshell keeps PASE pipe open | Use `start-dev.sh` — resolve env vars first, call `./node_modules/.bin/vite` directly |
+| **Command substitution freeze** | `xargs` buffering in PASE subshells | Use `process.stdout.write(...)` without `xargs` |
+| **Script parsing syntax errors** | Inlining multiline bash with JSX quotes via `node -e` | Use `write_stream_file` or `apply_diff` to create the script file first |
+| **Port conflict on startup** | Previous Vite instance still listening | Check `/tmp/vite-&lt;screen-name&gt;.log` for the actual bound port |
+| **`vite: not found` in shell script** | Shell scripts don't inherit npm PATH | Always use `./node_modules/.bin/vite`, never bare `vite` |
+
+---
+
+## Troubleshooting quick-reference
+
+| Symptom | Root cause | Fix |
+|---|---|---|
+| `Error: Unsupported platform: os400 ppc64 BE` | esbuild native binary missing | Re-run `node patch-esbuild.cjs` (Step 5) |
+| `Cannot find module 'esbuild-wasm/bin/esbuild'` | `esbuild-wasm` not installed | `npm install --ignore-scripts esbuild-wasm@0.18.20` then re-patch |
+| `"&lt;Icon&gt;" is not exported by ...@carbon/icons-react` | Wrong icon name | Use Step 8 snippet to find the correct export |
+| `Divider` is not exported by `@carbon/react` | `Divider` does not exist in Carbon | Replace with `&lt;hr className="cds--divider" /&gt;` |
+| SCSS `@use` resolution error for `@carbon/*` | `loadPaths` missing | Add `loadPaths: [path.resolve(__dirname, 'node_modules')]` |
+| Carbon renders in **white** despite `$g100` | Theme `@use` is after components or `&lt;Theme&gt;` context is missing | Move theme `@use` **before** `@use components` in `theme.scss` AND wrap in `&lt;Theme theme="g100"&gt;` in `App.jsx` |
+| `DEPRECATION WARNING [mixed-decls] is obsolete` | Listed in `silenceDeprecations` but removed from Sass | Remove `'mixed-decls'` from the list |
+| `DEPRECATION WARNING [legacy-js-api]` floods output | Vite 4 uses Sass legacy JS API | Add `'legacy-js-api'` to `silenceDeprecations` |
+| Dev server unreachable from browser | `host` defaults to `localhost` | Set `server: { host: '0.0.0.0' }` in vite config |
+| `npm install` hangs or download fails | esbuild/other postinstall scripts run | Always pass `--ignore-scripts` |
+| `nohup npm run dev` tool call canceled by Bob | PASE pipe kept open by npm subshell | Use `start-dev.sh` pattern (Step 11) |
+| `node: No such file or directory` in any script | PATH not inherited in PASE shell | Export full PATH at top of every wrapper script (see Step 1) |
+
+---
+
+## Project file checklist
+
+```
+&lt;screen-name&gt;/
+├── index.html                  ← updated &lt;title&gt;, no vite.svg favicon
+├── package.json                ← esbuild-wasm + @carbon/react + sass in deps
+├── patch-esbuild.cjs           ← re-runnable os400 esbuild patch script
+├── build.sh                    ← production build wrapper (chmod +x, exports PATH)
+├── dev.sh                      ← foreground dev server wrapper (chmod +x, exports PATH)
+├── start-dev.sh                ← NON-BLOCKING server launcher for Bob (chmod +x)
+├── vite.config.js              ← loadPaths + silenceDeprecations + manualChunks
+├── node_modules/               ← installed with --ignore-scripts
+└── src/
+    ├── main.jsx                ← theme.scss imported FIRST
+    ├── App.jsx                 ← Wrapped in &lt;Theme theme="g100"&gt;
+    ├── &lt;ScreenName&gt;.jsx        ← page component using Carbon components
+    └── styles/
+        └── theme.scss          ← theme @use BEFORE components @use + dark resets
+```
+
+## IBM i Node.js Runtime Requirements
+
+These rules apply before any `npm`, `node`, `npx`, or `vite` command:
+
+| Rule | Detail |
+|---|---|
+| **Never assume PATH** | PASE shells do not inherit `/QOpenSys/pkgs/bin` automatically |
+| **Version-agnostic Node binary** | `/QOpenSys/pkgs/bin/node` — symlink maintained by `yum`, works for nodejs18/20/22/… |
+| **Version-agnostic npm** | `/QOpenSys/pkgs/bin/npm` |
+| **Every wrapper script must export** | `PATH=/QOpenSys/pkgs/bin:/QOpenSys/usr/bin:/usr/bin:/bin` |
+| **Diagnosis** | `node: No such file or directory` → PATH broken, not package missing — fix PATH first |</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">4.3 — Generate the React App</div>
+            <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">New task in Library List, then paste the screenshot</div>
+                  <div class="step-desc">Confirm you are in <strong>IBM i Developer</strong> mode, then click the <strong>+</strong> button and start a new task in <strong>Library List</strong> with your <strong>FLGHT4nn</strong> library list as the context. Next, right-click the screenshot below, choose <strong>Copy Image</strong>, and paste it into the Bob chat prompt.</div>
+                  <div class="info-box">💡 <strong>Node.js:</strong> If Node.js is not yet installed on your IBM i, Bob will handle the installation as part of this lab.</div>
+                  <div class="step-screenshot">
+                    <img src="img/flight400.png" alt="FLIGHT400 5250 Create Order screen — copy this screenshot and paste it into the Bob prompt"/>
+                    <div class="step-screenshot-caption">Right-click this screenshot of the FLIGHT400 Create Order screen, copy it, and paste it into the Bob prompt</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Copy the prompt and paste it</div>
+                  <div class="step-desc">With the screenshot in the chat prompt, copy the prompt below, paste it after the screenshot, and send.</div>
+                  <div class="step-prompt"><pre>Given this screenshot of the 5250 flight order screen from the Application Flight4nn in @FLGHT4nn, Build a single-page React 18 + Vite 4 app on IBM i (PASE) using @carbon/react ^1.x with the g100 dark theme that modernizes the IBM i 5250 screen shown in the attached screenshot. Create the app in the IFS at $HOME/flight4nn-frontend-apps/screen-name/. Use the g100 dark theme. All fields should have a list of values to select from. The dev server must run in the background using nohup … &amp; and write output to /tmp/vite-30nn.log and save the process ID to /tmp/vite-30nn.pid. Pin the Vite dev server to port 30nn if available.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box">🛠️ <strong>Problems?</strong> Bob looks stuck starting Vite: see <strong>T1</strong>. Page is blank later on: see <strong>T4</strong>. Both are in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                  <div class="step-screenshot">
+                    <img src="img/Flight-react-agentic.png" alt="Example of the React Carbon app generated from a 5250 screen"/>
+                    <div class="step-screenshot-caption">Example result — React Carbon app modernizing a 5250 screen</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">4.4 — Start the App and Open It in Your Browser</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-desc">After Bob generates the files, ask Bob to start the dev server for you:</div>
+                  <div class="step-prompt"><pre>Start the dev server for the app you just created.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box">🛠️ <strong>Bob keeps running without finishing?</strong> See <strong>T1</strong> in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Forward your port to your laptop</div>
+                  <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <strong>PowerShell</strong> / <strong>Windows Terminal</strong> (Windows) or <strong>Terminal</strong> (macOS) on your laptop, from the folder that contains <code>raynor_primary_key.pem</code> (for example <code>cd ~/Downloads</code>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
+                  <div class="warn-box">⚠️ Run this on your <strong>laptop</strong>, never in Bob's IBM i PASE terminal.</div>
+                  <div class="info-box">🛠️ <strong>Problems?</strong> SSH says <strong>UNPROTECTED PRIVATE KEY FILE</strong>: see <strong>T2</strong>. The command errors or the tunnel will not stay up: see <strong>T3</strong>. Both are in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                  <div class="step-prompt"><pre>ssh -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i raynor_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-screenshot">
+                    <img src="img/cmdworked.png" alt="Terminal showing the Welcome to IBM Technology Zone banner and a $ prompt after the port forward connected"/>
+                    <div class="step-screenshot-caption">This screen means the port forwarding was successful</div>
+                  </div>
+                  <div class="info-box">💡 Leave this terminal window open while you use the app. To stop the port forwarding when you are done, click in the terminal window and press <strong>Ctrl+C</strong> (on both Mac and Windows), or just close the window.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Open the app</div>
+                  <div class="step-desc">Open <code>http://localhost:30nn</code> in your browser.</div>
+                  <div class="info-box">💡 <strong>Nothing showing in your browser?</strong> Make sure your port forward from step 2 is still active and uses your port number. Note that the port number and the look &amp; feel of the generated app may differ from any examples shown. For more help, see <strong>T3</strong> (connection refused or port already used; Windows checks) and <strong>T4</strong> (blank page; all systems) in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Stop the app</div>
+                  <div class="step-desc">Once you finish playing around with the React app, ask Bob to stop it:</div>
+                  <div class="step-prompt"><pre>Stop the web service for FLGHT4nn on port 30nn. Stop ONLY the process whose PID is in /tmp/vite-30nn.pid (or that listens on port 30nn). Never use pkill or killall – other people share this user.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="info-box">⚠️ <strong>This app runs with sample data only.</strong> The natural next step is to add a REST / Web Services layer connecting the React front end to the real IBM i business logic and Db2 for i database.</div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 4 Troubleshooting</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">Only open this if something went wrong. Find the symptom that matches what you see. Everything here applies to your own library, project folder, and port only. Never change another attendee's files or shared server settings.</p>
+            <div class="info-box">🪟 <strong>Mostly for Windows.</strong> These fixes came from a Windows session. <strong>T2</strong> and <strong>T3</strong> are mainly for Windows attendees (PowerShell commands). <strong>T2</strong> also has a short macOS / Linux fix, and the <code>ssh</code> commands in <strong>T3</strong> work on macOS / Linux too. <strong>T1</strong>, <strong>T4</strong> and <strong>T5</strong> apply to every attendee on any operating system.</div>
+            <div class="mode-steps">
+
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">T1 — Bob looks stuck starting Vite (all systems)</div>
+                  <div class="step-desc">Do not recreate the project. If needed, stop only the stuck Bob task. Then open an <strong>IBM i PASE</strong> terminal in Bob (Terminals, then <strong>PASE</strong>) and check that the server is running on your port:</div>
+                  <div class="step-prompt"><pre>ps -ef | grep '[v]ite'
+curl -I http://127.0.0.1:30nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="info-box">💡 <code>HTTP 200</code> means the server responds. It does not guarantee the React page renders. Continue with the tunnel in step 4.4.</div>
+                </div>
+              </div>
+
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">T2 — SSH says "UNPROTECTED PRIVATE KEY FILE" (mainly Windows; macOS / Linux fix included)</div>
+                  <div class="step-desc">SSH refuses a private key that other users on your laptop can read. Fix it from the folder that holds <code>raynor_primary_key.pem</code>.</div>
+                  <div class="step-desc mt-m"><strong>macOS / Linux</strong> — in <strong>Terminal</strong>:</div>
+                  <div class="step-prompt"><pre>cd ~/Downloads
+chmod 600 raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-m"><strong>Windows</strong> — in <strong>PowerShell</strong>, first look at who has access:</div>
+                  <div class="step-prompt"><pre>cd $HOME\Downloads
+icacls raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s">Your own account must keep access. Other users or groups must not be able to read the key. To remove inherited access and grant read access to only your account, run (as Administrator if it fails):</div>
+                  <div class="step-prompt"><pre>icacls raynor_primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s">Run <code>icacls raynor_primary_key.pem</code> again to confirm, then retry the SSH command from 4.4.</div>
+                  <div class="warn-box">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls raynor_primary_key.pem /remove:g "*S-1-5-32"</code></div>
+                </div>
+              </div>
+
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">T3 — The tunnel will not start, or the browser says "connection refused" (Windows checks)</div>
+                  <div class="step-desc">Check, in order:
+                    <ul class="detail-list">
+                      <li>The command runs in <strong>PowerShell / Terminal on your laptop</strong>, not in Bob's PASE terminal.</li>
+                      <li>The key file exists. <strong>Windows:</strong> in PowerShell run <code>Test-Path raynor_primary_key.pem</code> from the folder that holds it. <strong>macOS / Linux:</strong> run <code>ls raynor_primary_key.pem</code>.</li>
+                      <li>On the first connection SSH asks you to confirm the host fingerprint. Ask your instructor to confirm it before typing <code>yes</code>.</li>
+                      <li>The terminal window stays open. If you are back at a plain prompt, the tunnel stopped. Run the command again.</li>
+                    </ul>
+                  </div>
+                  <div class="step-desc mt-s">To make SSH fail loudly when the local port cannot be used, add <code>-N</code> and <code>-o ExitOnForwardFailure=yes</code>:</div>
+                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i raynor_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s"><strong>Windows only:</strong> in a <strong>second</strong> PowerShell window you can test whether the local port is listening. <code>TcpTestSucceeded : True</code> means the tunnel is up:</div>
+                  <div class="step-prompt"><pre>Test-NetConnection 127.0.0.1 -Port 30nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s"><strong>Port already used on your laptop?</strong> Keep the remote port <code>30nn</code> and forward to a different local port, for example <code>8080</code>:</div>
+                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 8080:127.0.0.1:30nn -o ServerAliveInterval=15 -i raynor_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s">Then open <code>http://127.0.0.1:8080</code> instead.</div>
+                </div>
+              </div>
+
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">T4 — The browser page is blank (all systems)</div>
+                  <div class="step-desc">In Chrome press <strong>F12</strong>, open the <strong>Console</strong> tab, then press <strong>Ctrl+Shift+R</strong> (hard refresh). Fix the specific red JavaScript error. Do not regenerate the project.</div>
+                  <div class="step-desc mt-s">A common cause is an import Bob generated that does not exist in your installed Carbon version, in <code>src/CreateOrder.jsx</code>:</div>
+                  <ul class="detail-list">
+                    <li><code>Airplane</code> from <code>@carbon/icons-react</code>: use <code>Plane</code> instead (in the import and every usage).</li>
+                    <li><code>Divider</code> from <code>@carbon/react</code>: it does not exist. Use <code>&lt;hr className="cds--divider" /&gt;</code> instead (in every usage).</li>
+                  </ul>
+                  <div class="step-desc mt-s">Ask Bob to fix it, without starting another server:</div>
+                  <div class="step-prompt"><pre>The React app for FLGHT4nn shows a blank page. Check every named import from @carbon/react and @carbon/icons-react in my project against the versions installed in node_modules and fix any that do not exist. Edit only my project in $HOME/flight4nn-frontend-apps/. Do not start another Vite server.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s">Refresh Chrome and confirm the Create Order screen appears.</div>
+                  <div class="info-box">💡 IBM Plex font <code>404</code> messages in the console are harmless and do not stop the page from rendering.</div>
+                </div>
+              </div>
+
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">T5 — Final check (all systems)</div>
+                  <div class="step-desc">Click through a few dropdowns and buttons to confirm the screen behaves. The page uses sample data only, so a working screen does not verify real IBM i data or end-to-end order processing.</div>
+                </div>
+              </div>
+
+            </div>
+          </div></div>
+        </div>
+
+        <div class="use-case">
+          <div class="use-case-header">
+            <div class="uc-title">Lab 4 Wrap-Up</div>
+            <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
+          </div>
+          <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">In this lab you analyzed a 5250 green screen and generated a modern React 18 + Vite app styled with IBM Carbon, running natively on IBM i PASE — in about 30 minutes. The natural next step is connecting the React front end to the real IBM i business logic and Db2 for i database via a REST or Web Services layer.</p>
+          </div></div>
+        </div>
+
+      </div><!-- end use-cases -->
+    </div>
+  </div>
+</div>
