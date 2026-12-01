@@ -340,10 +340,9 @@ pre, code, kbd, samp {
 }
 
 /* ── BOB 101 VIDEO ── */
-.bob-101 { margin-bottom: 40px; text-align: center; }
-.bob-101-title { font-size: 1.4rem; font-weight: 800; color: var(--text); }
-.bob-101-sub { color: var(--muted); margin: 6px 0 14px; font-size: 1rem; }
-.bob-101 video { display: block; width: 100%; max-width: 900px; margin: 0 auto 8px; border-radius: 8px; background: #000; }
+.bob-101 { margin-bottom: 28px; }
+.bob-101-sub { color: var(--muted); margin: 0; font-size: 1rem; }
+.bob-101 video { display: block; width: 100%; max-width: 900px; border-radius: 8px; background: #000; }
 
 /* ── BUBBLE TRACK CARDS ── */
 .tracks-stream { display: flex; flex-direction: column; gap: 28px; }
@@ -363,6 +362,10 @@ pre, code, kbd, samp {
     border-color 500ms var(--ease-premium);
   position: relative;
 }
+
+/* ── STREAM HEADINGS (Main Labs / Additional Labs) ── */
+.stream-heading { text-align: center; margin: 36px 0 8px; }
+.stream-heading h2 { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
 
 /* ── ADDITIONAL EXERCISES GROUP (collapsed by default) ── */
 .extra-toggle {

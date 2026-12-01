@@ -8,7 +8,15 @@
     <div class="card-text">
       <div class="card-label">Lab 1</div>
       <div class="card-title">Code Explanation &amp; Architecture Documentation</div>
-      <div class="card-desc">Use Bob to browse the application, initialize context with <code>/init</code>, analyze dependencies with the Understand Dashboard, generate an architecture overview, and produce an Entity Relationship Diagram.</div>
+      <div class="card-desc">
+        Get to know an unfamiliar IBM i application quickly, and document it with Bob’s help.
+        <p class="mt-s"><strong>What you’ll do:</strong></p>
+        <p class="mt-xs"><strong>1. Browse the application.</strong> Explore your library in the Object Browser, open source members, and preview a green-screen display file.</p>
+        <p class="mt-xs"><strong>2. Initialize Bob’s context.</strong> Run <code>/init</code> so Bob learns your source layout and compile conventions for every later session.</p>
+        <p class="mt-xs"><strong>3. Map the dependencies.</strong> Use the Understand dashboard to scan the application and see how its programs, files, and other objects depend on each other.</p>
+        <p class="mt-xs"><strong>4. Document it.</strong> Have Bob write an architecture explanation and an Entity Relationship Diagram (ERD) for the application.</p>
+        <p class="mt-s"><strong>Why it matters:</strong> Before you change an application, you need to understand it. Bob does in minutes what normally takes days of reading source, and the context you build here is used in the later labs.</p>
+      </div>
       <div class="card-meta">
         <span class="card-tag">~40 min</span>
         <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
@@ -91,7 +99,7 @@
                     <div class="step-screenshot-caption">Rendered preview of FRS001DF</div>
                   </div>
                   <div class="info-box"><strong>Why this matters:</strong> The preview draws the screen straight from the DDS source. You don’t have to compile the display file (CRTDSPF) or run the program to see it. Nothing on the system changes. You can see what a screen looks like before you touch it.</div>
-                  <div class="info-box">💡 Try <code>FRS021DF</code> as well — this is the <strong>Flight Maintenance</strong> screen used in Lab 5.</div>
+                  <div class="info-box">💡 Try <code>FRS021DF</code> as well — this is the <strong>Flight Maintenance</strong> screen used in Lab 3.</div>
                   <div class="step-screenshot">
                     <img src="img/updated-search3.png" alt="Opening FRS021DF in QDDSSRCD and clicking Preview All"/>
                     <div class="step-screenshot-caption">Open FRS021DF and click Preview All</div>

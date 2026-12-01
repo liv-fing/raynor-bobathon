@@ -115,6 +115,19 @@
     if (ntbCloseBtn) ntbCloseBtn.addEventListener('click', closeNtb);
   }
 
+  // ── BOB 101 DROPDOWN ──────────────────────────────────────────────────────
+  var bob101 = document.getElementById('bob-101-group');
+  if (bob101) {
+    bob101.querySelector('.extra-toggle').addEventListener('click', function () {
+      var isOpen = bob101.classList.toggle('extra-open');
+      this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (!isOpen) {
+        var vid = bob101.querySelector('video');
+        if (vid) vid.pause();
+      }
+    });
+  }
+
   // ── TRACK PARTIALS LOADER ─────────────────────────────────────────────────
   // Loads track partial HTML files into #tracks-stream.
   //
@@ -149,9 +162,19 @@
 
   var stream = document.getElementById('tracks-stream');
   var extraGroup = null;   // created when the first additional track loads
+  var extraHeading = null; // "Additional Labs" heading shown above the collapsed group
   var extraInner = null;
   var setupGroup = null;   // created when the setup track loads (index.html only)
   var setupInner = null;
+  var mainLabsHeading = null;   // "Main Labs" heading, created before the first main lab
+
+  // Builds a centered section heading (same look as the "Get Started" heading).
+  function createStreamHeading(text) {
+    var el = document.createElement('div');
+    el.className = 'stream-heading';
+    el.innerHTML = '<h2>' + text + '</h2><div class="divider"></div>';
+    return el;
+  }
 
   // Builds the collapsible "Environment Setup" group (collapsed by default on index.html).
   function createSetupGroup() {
@@ -179,6 +202,8 @@
 
   // Builds the collapsed "Additional Exercises" group and returns its inner container.
   function createExtraGroup() {
+    extraHeading = createStreamHeading('Additional Labs');
+    stream.appendChild(extraHeading);
     extraGroup = document.createElement('div');
     extraGroup.className = 'extra-group';
     extraGroup.innerHTML =
@@ -241,8 +266,13 @@
           if (!setupGroup) createSetupGroup();
           while (wrapper.firstChild) setupInner.appendChild(wrapper.firstChild);
         } else {
-          // Keep main tracks above the Additional Exercises group, whatever the configured order.
-          while (wrapper.firstChild) stream.insertBefore(wrapper.firstChild, extraGroup);
+          // Label the start of the main labs so they stand apart from Bob 101 and Environment Setup.
+          if (!mainLabsHeading && SETUP_SLUGS.indexOf(slug) === -1) {
+            mainLabsHeading = createStreamHeading('Main Labs');
+            stream.insertBefore(mainLabsHeading, extraHeading);
+          }
+          // Keep main tracks above the Additional Labs heading and group, whatever the configured order.
+          while (wrapper.firstChild) stream.insertBefore(wrapper.firstChild, extraHeading);
         }
         loadTrackSlug(index + 1);
       })

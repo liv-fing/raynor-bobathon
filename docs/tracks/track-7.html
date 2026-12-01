@@ -6,9 +6,17 @@
       </svg>
     </div>
     <div class="card-text">
-      <div class="card-label">Lab 4</div>
+      <div class="card-label">Lab 2</div>
       <div class="card-title">Generate a React Carbon App from a Green Screen</div>
-      <div class="card-desc">Use Bob in IBM i Developer mode to analyze the FLIGHT400 5250 screen and generate a modern React web application styled with IBM Carbon, running directly on IBM i PASE.</div>
+      <div class="card-desc">
+        Give a green-screen application a modern web face with Bob’s help.
+        <p class="mt-s"><strong>What you’ll do:</strong></p>
+        <p class="mt-xs"><strong>1. Open the green screen.</strong> Open the 5250 terminal built into Bob, sign on, launch the FLIGHT400 program, and take a screenshot of the screen.</p>
+        <p class="mt-xs"><strong>2. Create a helper skill.</strong> Give Bob a skill that teaches it how to run React and Vite on IBM i PASE.</p>
+        <p class="mt-xs"><strong>3. Generate the app.</strong> Have Bob build a React web application styled with IBM Carbon from your screenshot.</p>
+        <p class="mt-xs"><strong>4. Run it.</strong> Forward a port to your laptop and open the running app in your browser.</p>
+        <p class="mt-s"><strong>Why it matters:</strong> It shows how to give an existing application a modern look and feel without rewriting the business logic.</p>
+      </div>
       <div class="card-meta">
         <span class="card-tag">~30 min</span>
         <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
@@ -22,7 +30,7 @@
   <div class="card-detail">
     <div class="card-detail-inner">
       <div class="overview-video">
-        <div class="overview-video-title">Lab 4 Overview &amp; Step by Step</div>
+        <div class="overview-video-title">Lab 2 Overview &amp; Step by Step</div>
         <video controls preload="metadata" playsinline>
           <source src="video/lab4_overview_steps.mp4" type="video/mp4">
           Your browser does not support the video tag.
@@ -37,7 +45,7 @@
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">4.1 — Open the 5250 Green Screen in Bob</div>
+            <div class="uc-title">2.1 — Open the 5250 Green Screen in Bob</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -118,7 +126,7 @@
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">4.2 — Create a Helper Skill (Sharpen Your Skill)</div>
+            <div class="uc-title">2.2 — Create a Helper Skill (Sharpen Your Skill)</div>
             <span class="mode-pill mode-pill--agent">Agent mode</span>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
@@ -761,7 +769,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">4.3 — Generate the React App</div>
+            <div class="uc-title">2.3 — Generate the React App</div>
             <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
@@ -785,7 +793,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                   <div class="step-title">Copy the prompt and paste it</div>
                   <div class="step-desc">With the screenshot in the chat prompt, copy the prompt below, paste it after the screenshot, and send.</div>
                   <div class="step-prompt"><pre>Given this screenshot of the 5250 flight order screen from the Application Flight4nn in @FLGHT4nn, Build a single-page React 18 + Vite 4 app on IBM i (PASE) using @carbon/react ^1.x with the g100 dark theme that modernizes the IBM i 5250 screen shown in the attached screenshot. Create the app in the IFS at $HOME/flight4nn-frontend-apps/screen-name/. Use the g100 dark theme. All fields should have a list of values to select from. The dev server must run in the background using nohup … &amp; and write output to /tmp/vite-30nn.log and save the process ID to /tmp/vite-30nn.pid. Pin the Vite dev server to port 30nn if available.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">🛠️ <strong>Problems?</strong> Bob looks stuck starting Vite: see <strong>T1</strong>. Page is blank later on: see <strong>T4</strong>. Both are in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                  <div class="info-box">🛠️ <strong>Problems?</strong> Bob looks stuck starting Vite: see <strong>T1</strong>. Page is blank later on: see <strong>T4</strong>. Both are in <strong>Lab 2 Troubleshooting</strong> below.</div>
                   <div class="step-screenshot">
                     <img src="img/Flight-react-agentic.png" alt="Example of the React Carbon app generated from a 5250 screen"/>
                     <div class="step-screenshot-caption">Example result — React Carbon app modernizing a 5250 screen</div>
@@ -798,7 +806,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">4.4 — Start the App and Open It in Your Browser</div>
+            <div class="uc-title">2.4 — Start the App and Open It in Your Browser</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -808,7 +816,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                 <div class="step-body">
                   <div class="step-desc">After Bob generates the files, ask Bob to start the dev server for you:</div>
                   <div class="step-prompt"><pre>Start the dev server for the app you just created.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">🛠️ <strong>Bob keeps running without finishing?</strong> See <strong>T1</strong> in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                  <div class="info-box">🛠️ <strong>Bob keeps running without finishing?</strong> See <strong>T1</strong> in <strong>Lab 2 Troubleshooting</strong> below.</div>
                 </div>
               </div>
               <div class="mode-step">
@@ -817,7 +825,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                   <div class="step-title">Forward your port to your laptop</div>
                   <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <strong>PowerShell</strong> / <strong>Windows Terminal</strong> (Windows) or <strong>Terminal</strong> (macOS) on your laptop, from the folder that contains <code>raynor_primary_key.pem</code> (for example <code>cd ~/Downloads</code>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
                   <div class="warn-box">⚠️ Run this on your <strong>laptop</strong>, never in Bob's IBM i PASE terminal.</div>
-                  <div class="info-box">🛠️ <strong>Problems?</strong> SSH says <strong>UNPROTECTED PRIVATE KEY FILE</strong>: see <strong>T2</strong>. The command errors or the tunnel will not stay up: see <strong>T3</strong>. Both are in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                  <div class="info-box">🛠️ <strong>Problems?</strong> SSH says <strong>UNPROTECTED PRIVATE KEY FILE</strong>: see <strong>T2</strong>. The command errors or the tunnel will not stay up: see <strong>T3</strong>. Both are in <strong>Lab 2 Troubleshooting</strong> below.</div>
                   <div class="step-prompt"><pre>ssh -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i raynor_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-screenshot">
                     <img src="img/cmdworked.png" alt="Terminal showing the Welcome to IBM Technology Zone banner and a $ prompt after the port forward connected"/>
@@ -831,7 +839,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                 <div class="step-body">
                   <div class="step-title">Open the app</div>
                   <div class="step-desc">Open <code>http://localhost:30nn</code> in your browser.</div>
-                  <div class="info-box">💡 <strong>Nothing showing in your browser?</strong> Make sure your port forward from step 2 is still active and uses your port number. Note that the port number and the look &amp; feel of the generated app may differ from any examples shown. For more help, see <strong>T3</strong> (connection refused or port already used; Windows checks) and <strong>T4</strong> (blank page; all systems) in <strong>Lab 4 Troubleshooting</strong> below.</div>
+                  <div class="info-box">💡 <strong>Nothing showing in your browser?</strong> Make sure your port forward from step 2 is still active and uses your port number. Note that the port number and the look &amp; feel of the generated app may differ from any examples shown. For more help, see <strong>T3</strong> (connection refused or port already used; Windows checks) and <strong>T4</strong> (blank page; all systems) in <strong>Lab 2 Troubleshooting</strong> below.</div>
                 </div>
               </div>
               <div class="mode-step">
@@ -849,7 +857,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">Lab 4 Troubleshooting</div>
+            <div class="uc-title">Lab 2 Troubleshooting</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
@@ -864,7 +872,7 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                   <div class="step-desc">Do not recreate the project. If needed, stop only the stuck Bob task. Then open an <strong>IBM i PASE</strong> terminal in Bob (Terminals, then <strong>PASE</strong>) and check that the server is running on your port:</div>
                   <div class="step-prompt"><pre>ps -ef | grep '[v]ite'
 curl -I http://127.0.0.1:30nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="info-box">💡 <code>HTTP 200</code> means the server responds. It does not guarantee the React page renders. Continue with the tunnel in step 4.4.</div>
+                  <div class="info-box">💡 <code>HTTP 200</code> means the server responds. It does not guarantee the React page renders. Continue with the tunnel in step 2.4.</div>
                 </div>
               </div>
 
@@ -881,7 +889,7 @@ chmod 600 raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy"
 icacls raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s">Your own account must keep access. Other users or groups must not be able to read the key. To remove inherited access and grant read access to only your account, run (as Administrator if it fails):</div>
                   <div class="step-prompt"><pre>icacls raynor_primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc mt-s">Run <code>icacls raynor_primary_key.pem</code> again to confirm, then retry the SSH command from 4.4.</div>
+                  <div class="step-desc mt-s">Run <code>icacls raynor_primary_key.pem</code> again to confirm, then retry the SSH command from 2.4.</div>
                   <div class="warn-box">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls raynor_primary_key.pem /remove:g "*S-1-5-32"</code></div>
                 </div>
               </div>
@@ -939,7 +947,7 @@ icacls raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Co
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">Lab 4 Wrap-Up</div>
+            <div class="uc-title">Lab 2 Wrap-Up</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">

@@ -157,7 +157,7 @@ Now we will connect to the TechZone Application by choosing your server, IP addr
    | 19 |  | `FLGHT419` | 3019 | `http://localhost:3019` |
    | 20 |  | `FLGHT420` | 3020 | `http://localhost:3020` |
 
-   > 💡 **Note:** The **Dev Port** (`30nn`) is only used later in **Lab 4** when launching the modernized web application.
+   > 💡 **Note:** The **Dev Port** (`30nn`) is only used later in **Lab 2** when launching the modernized web application.
 
 4. **Verify it is working**
 
@@ -173,7 +173,7 @@ In this step, we are linking the SSH key with the server to make a connection. Y
 
    > 💡 **Tip:** Keep `raynor_primary_key.pem` in a known folder on your computer (such as your **Downloads** folder) so you can easily browse to it when connecting.
 
-   > 💡 **Key permissions:** You don't need to change anything on the key file now. If you reach Lab 4 and SSH reports **UNPROTECTED PRIVATE KEY FILE**, follow the key-permissions fix (**T2**, mostly Windows) in the **Lab 4 Troubleshooting** section.
+   > 💡 **Key permissions:** You don't need to change anything on the key file now. If you reach Lab 2 and SSH reports **UNPROTECTED PRIVATE KEY FILE**, follow the key-permissions fix (**T2**, mostly Windows) in the **Lab 2 Troubleshooting** section.
 
 ---
 

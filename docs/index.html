@@ -156,18 +156,25 @@
 <!-- ═══ TRACKS ════════════════════════════════════════════ -->
 <section class="scroll-section" id="tracks-section">
   <div class="section-intro">
-    <h2>Labs</h2>
-    <p>Complete Setup first, then work through the labs in order. Click a card to expand its step-by-step instructions.</p>
+    <h2>Get Started</h2>
+    <p>New to Bob? Watch the Bob 101 tour first. Then complete Environment Setup before you begin the labs. Click a section to expand it.</p>
     <div class="divider"></div>
   </div>
-  <div class="bob-101">
-    <h3 class="bob-101-title">Bob 101</h3>
-    <p class="bob-101-sub">Watch this for a quick tour on how to use Bob!</p>
-    <video controls preload="metadata" playsinline>
-      <source src="video/bob-tour.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-    <a class="overview-video-link" href="video/bob-tour.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+  <div class="bob-101 extra-group" id="bob-101-group">
+    <button class="extra-toggle" type="button" aria-expanded="false" aria-controls="bob-101-body">
+      <span class="extra-toggle-label">Bob 101</span>
+      <span class="card-chevron" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+      </span>
+    </button>
+    <div class="extra-body" id="bob-101-body"><div class="extra-body-inner">
+      <p class="bob-101-sub">Watch this for a quick tour on how to use Bob!</p>
+      <video controls preload="metadata" playsinline>
+        <source src="video/bob-tour.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <a class="overview-video-link" href="video/bob-tour.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+    </div></div>
   </div>
   <div class="tracks-stream" id="tracks-stream">
     <!-- Track partials are loaded here by app.js -->
