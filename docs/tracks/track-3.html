@@ -50,7 +50,7 @@
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">Custom rules allow you to add personalized or organization-specific instructions to Bob's context window. Rather than pasting standing rules into chat every session, you can bake them permanently into the <strong>IBM i Developer</strong> mode so Bob always follows them. Follow these steps to add the rules through the UI.</p>
+            <p class="uc-desc">Custom rules allow you to add personalized or organization-specific instructions to Bob's context window. Rather than pasting standing rules into chat every session, you can bake them permanently into the <strong>IBM i Developer</strong> mode so Bob always follows them. These rules cover the places where fixed-format code most often goes wrong, such as column alignment, keys and compile timing. Follow these steps to add the rules through the UI.</p>
 
             <div class="mode-steps">
               <div class="mode-step">
@@ -111,25 +111,24 @@
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">Before changing anything, look at how the screen is built today. The Mileage field is your model: the new field will follow the same path. Previewing the screen shows the layout, and reading the source gives you the exact field names and the <code>S</code> prefix naming pattern Bob will copy.</p>
             <div class="mode-steps">
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-prompt"><pre>Preview the display file FRS021DF from FLGHT4nn/QDDSSRCD and list every field on the Flight Maintenance screen, noting the input/output type of each and the screen-field naming convention (e.g. SFLGHT, SMILES, SSEATS, SPRICE). Do not modify anything.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc">Bob should preview the screen and list fields such as Flight Number, From/To City, Departure/Arrival Time, Mileage, Seats Available, and Ticket Price — and identify the <code>S</code>-prefix naming pattern (<code>SFLGHT</code>, <code>SMILES</code>, <code>SSEATS</code>, <code>SPRICE</code>).</div>
+                  <div class="step-title">See the screen visually</div>
+                  <div class="step-desc">In the <strong>Object Browser</strong>, expand your <code>FLGHT4nn</code> library and the <code>qddssrcd</code> folder (Flight Display File Specifications). Click <code>frs021df.dspf</code> (Flight Maintenance - Flight schedules) to open the source in the editor. Just above line 1, click the small <strong>Preview all</strong> link. A new tab opens with the screen drawn like a 5250 display.</div>
+                  <div class="step-screenshot">
+                    <img src="img/prev3.png" alt="Rendered preview of the FRS021DF Flight Maintenance screen"/>
+                    <div class="step-screenshot-caption">Rendered preview of FRS021DF</div>
+                  </div>
                 </div>
               </div>
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <div class="step-desc"><strong>Optional — see it live in Bob's 5250 terminal:</strong> Open and sign on to the 5250 terminal in Bob by following <strong>Lab 3 → 3.1</strong> (steps 1 and 2), then run:</div>
-                  <div class="step-prompt"><pre>ADDLIBLE FLGHT4nn
-CALL FLGHT4nn/FRS021</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-screenshot">
-                    <img src="img/flightmatscreen.png" alt="Flight Maintenance screen in the Bob 5250 terminal"/>
-                    <div class="step-screenshot-caption">Flight Maintenance screen before adding the new field</div>
-                  </div>
-                  <div class="warn-box">⚠️ Exit the 5250 screen with <strong>F3</strong> before continuing.</div>
+                  <div class="step-prompt"><pre>Read the display file FRS021DF from FLGHT4nn/QDDSSRCD and list every field on the Flight Maintenance screen, noting the input/output type of each and the screen-field naming convention (e.g. SFLGHT, SMILES, SSEATS, SPRICE). Do not modify anything.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc">Bob answers in the chat with a text list of fields such as Flight Number, From/To City, Departure/Arrival Time, Mileage, Seats Available, and Ticket Price — and identifies the <code>S</code>-prefix naming pattern (<code>SFLGHT</code>, <code>SMILES</code>, <code>SSEATS</code>, <code>SPRICE</code>). This prompt does not draw the screen; use <strong>Preview All</strong> above for that.</div>
                 </div>
               </div>
             </div>
@@ -143,7 +142,7 @@ CALL FLGHT4nn/FRS021</pre><button class="copy-btn" aria-label="Copy">Copy</butto
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <div class="info-box mb-l"><strong>Stay in IBM i Developer mode.</strong> Here you ask Bob to plan the change <em>with</em> you first — reasoning through a step-by-step plan <em>without</em> writing, editing, saving, or compiling anything. This single prompt carries the full spec, and the execution steps that follow just reference the approved plan.</div>
+            <p class="uc-desc"><strong>Stay in IBM i Developer mode.</strong> Here you ask Bob to plan the change <em>with</em> you first — reasoning through a step-by-step plan <em>without</em> writing, editing, saving, or compiling anything. This single prompt carries the full spec, and the execution steps that follow just reference the approved plan.</p>
             <table class="data-table">
               <thead><tr><th>Attribute</th><th>Value</th></tr></thead>
               <tbody>
@@ -197,13 +196,13 @@ Only these four objects may change: FLIGHTS, FLIGHTSZ, FRS021DF, FRS021. Any oth
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <div class="info-box mb-l"><strong>Still in IBM i Developer mode.</strong> Implement the three DDS members first — the two database files and the screen. Bob shows a diff for each and waits for your approval before saving. No compiling yet.</div>
+            <p class="uc-desc"><strong>Still in IBM i Developer mode.</strong> Implement the three DDS members first — the two database files and the screen. The DDS source defines the data: <code>FLIGHTS</code> is the physical file where the value is stored, <code>FLIGHTSZ</code> is the logical file the RPG program reads (it renames the field to <code>FHRS</code>), and <code>FRS021DF</code> is the screen definition. Bob shows the diffs and waits for your approval before saving. You are only editing source here, so nothing on the system changes until the build in 4.6. No compiling yet.</p>
             <div class="mode-steps">
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-prompt"><pre>Execute the approved plan for the DDS members only, one at a time: (1) FLIGHTS, (2) FLIGHTSZ, (3) FRS021DF. For each, show the diff, wait for my approval, then save the source member only — do not compile. Follow the standing rules exactly.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc">As Bob works through each member, quickly confirm:</div>
+                  <div class="step-prompt"><pre>Execute the approved plan for the DDS members only: (1) FLIGHTS, (2) FLIGHTSZ, (3) FRS021DF. Show all three diffs together, wait for my approval once, then save all three source members — do not compile. Follow the standing rules exactly.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc">Bob shows all three diffs together. Quickly confirm:</div>
                   <ul class="detail-list">
                     <li><strong>FLIGHTS</strong>: <code>FLHRS 4P 0</code> with <code>COLHDG</code>; the <code>K FLIGH00001</code> key line untouched; existing keys/fields unchanged.</li>
                     <li><strong>FLIGHTSZ</strong>: <code>FHRS RENAME(FLHRS)</code> after <code>MILES</code>; the <code>K FLGHTN</code> key line untouched.</li>
@@ -212,7 +211,7 @@ Only these four objects may change: FLIGHTS, FLIGHTSZ, FRS021DF, FRS021. Any oth
                 </div>
               </div>
             </div>
-            <div class="info-box">✅ Approve each diff as it's correct (<em>"Approved — save this member, don't compile."</em>). Proceed when all three DDS members are saved. No compilation yet.</div>
+            <div class="info-box">✅ Approve once when all three diffs are correct (<em>"Approved — save all three members, don't compile."</em>). Proceed when all three DDS members are saved. No compilation yet.</div>
           </div></div>
         </div>
 
@@ -223,7 +222,7 @@ Only these four objects may change: FLIGHTS, FLIGHTSZ, FRS021DF, FRS021. Any oth
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <div class="info-box mb-l"><strong>Now the RPG program.</strong> <code>FRS021</code> is fixed-form OPM RPG and the most alignment-sensitive member, so implement it in <strong>three smaller diffs</strong> rather than one big one. Approve each before moving to the next. Still no compiling.</div>
+            <p class="uc-desc"><strong>Now the RPG program.</strong> <code>FRS021</code> moves data between the screen and the file: it reads <code>FHRS</code> into <code>SFLHRS</code> for display, and writes it back on add and update. It is fixed-form OPM RPG and the most alignment-sensitive member, so implement it in <strong>three smaller diffs</strong> rather than one big one, following the order of an RPG program: file and input specs, calculations, then output. Approve each before moving to the next. Still no compiling.</p>
 
             <div class="mode-steps">
               <div class="mode-step">
@@ -250,7 +249,15 @@ Only these four objects may change: FLIGHTS, FLIGHTSZ, FRS021DF, FRS021. Any oth
                   <div class="step-title">Output specs</div>
                   <div class="step-desc">(the alignment-sensitive part):</div>
                   <div class="step-prompt"><pre>Finally apply just the O-spec changes to FRS021: add FHRS to both the ADDFLT and UPDFLT output records. Copy the exact column positions of the neighboring FMILES O-spec line and change only the field name and end position — the end position must stay right-justified in the same columns, with the packed data-type letter in the same column as FMILES's B. Do not eyeball the spacing. Show the diff and wait for my approval; do not compile.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="warn-box">⚠️ <strong>Alignment matters here.</strong> OPM RPG O-spec end positions are column-sensitive. If Bob mis-pads, the compiler reads the wrong end position (e.g. 238 instead of 236) and fails. Verify <code>FHRS</code>'s end position lines up in the same columns as <code>FMILES</code>'s <code>233</code> before approving.</div>
+                  <div class="warn-box">⚠️ <strong>Alignment matters here.</strong> OPM RPG O-spec end positions are column-sensitive. If Bob mis-pads, the compile fails. Don't approve this diff yet. Run the check in the next step first.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Check the O-spec alignment</div>
+                  <div class="step-prompt"><pre>Check the O-spec diff you just showed. For the ADDFLT and UPDFLT records, print the FMILES line and the new FHRS line one above the other with a column ruler (1-80). Confirm that the field name, end position and data-type letter are in the same columns on both lines, and that the end position is right-justified in the same columns as FMILES's. Tell me "aligned" or show the mismatch. Do not modify anything.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc">If Bob says <strong>aligned</strong>, approve the O-spec diff. If it shows a mismatch, ask Bob to fix the line by copying the <code>FMILES</code> columns exactly.</div>
                 </div>
               </div>
             </div>
@@ -265,6 +272,8 @@ Only these four objects may change: FLIGHTS, FLIGHTSZ, FRS021DF, FRS021. Any oth
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">Now the saved source becomes real objects. The order matters: the physical file changes first, then the logical file that depends on it, then the screen, then the program that uses all three. Bob stops at the first error so a bad compile can't cascade.</p>
+
             <div class="mode-steps">
               <div class="mode-step">
                 <div class="step-num">1</div>
@@ -290,6 +299,8 @@ CRTRPGPGM PGM(FLGHT4nn/FRS021) SRCFILE(FLGHT4nn/QRPGSRC) SRCMBR(FRS021) REPLACE(
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
+            <p class="uc-desc">This confirms the change worked at every layer, not just that it compiled. The field should exist in the database and the logical file, appear after Mileage on the screen, and be handled by the compiled program.</p>
+
             <div class="mode-steps">
               <div class="mode-step">
                 <div class="step-num">1</div>
@@ -314,7 +325,7 @@ CRTRPGPGM PGM(FLGHT4nn/FRS021) SRCFILE(FLGHT4nn/QRPGSRC) SRCMBR(FRS021) REPLACE(
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
-                  <div class="step-desc">Repeat step <strong>4.2</strong> (and optionally the 5250 view in Bob's 5250 terminal — see <strong>Lab 3 → 3.1</strong>) — you should now see the new <strong>Flight Hours</strong> field on the flight schedule screen! 🎉</div>
+                  <div class="step-desc">In the <strong>Object Browser</strong>, open <code>frs021df.dspf</code> in the <code>qddssrcd</code> folder of your <code>FLGHT4nn</code> library again. If it was already open, close the tab and reopen it so the editor shows the saved source. Click <strong>Preview all</strong> just above line 1. The new <strong>Flight Hours</strong> field should appear on the screen right after <strong>Mileage</strong>! 🎉</div>
                 </div>
               </div>
             </div>
