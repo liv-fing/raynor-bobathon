@@ -145,9 +145,9 @@
   // window.FLIGHT400_TRACK_PREFIX is retained for backwards compatibility
   // but is superseded by the local-override mechanism above.
 
-  var DEFAULT_TRACK_SLUGS = ['setup', 'overview', 'track-1', 'track-7', 'track-3', 'track-2', 'track-4', 'track-5', 'track-6'];
+  var DEFAULT_TRACK_SLUGS = ['setup', 'overview', 'track-5', 'track-1', 'track-7', 'track-3', 'track-2', 'track-4', 'track-6'];
   // Tracks shown inside the collapsed "Additional Exercises" group.
-  var ADDITIONAL_SLUGS = ['track-2', 'track-4', 'track-5', 'track-6'];
+  var ADDITIONAL_SLUGS = ['track-2', 'track-4', 'track-6'];
   // Tracks shown inside the collapsible "Environment Setup" group (index.html only).
   var SETUP_SLUGS = ['setup'];
   var cfgTracks = (window.FLIGHT400_CONFIG || {}).tracks;
