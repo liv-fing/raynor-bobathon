@@ -314,15 +314,15 @@
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">In this step, we are linking the SSH key with the server to make a connection. Your instructor has sent you a zip file. Double-click it to open it. When it asks for a password, enter the password your instructor gives you. After you enter it, you will see a <strong>.pem key file</strong>. Save it somewhere you can find it, because you will use this private key to connect Bob to IBM i.</p>
+            <p class="uc-desc">In this step, we are linking the SSH key with the server to make a connection. Your instructor has sent you a <strong>.pem key file</strong> named <code>ssh_private_key.pem</code>. Save it somewhere you can find it, because you will use this private key to connect Bob to IBM i.</p>
             <div class="mode-steps">
-              <!-- Sub-step 1: Extract encrypted key archive -->
+              <!-- Sub-step 1: Save the private key file -->
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-title">Extract the encrypted private key archive</div>
-                  <div class="step-desc">Your instructor has provided a password-protected zip file containing your private key. Double-click the zip file, and you will be prompted to enter a password. Enter the password your instructor gives you. This should leave you with the <code>raynor_primary_key.pem</code> file, which is the private key you will use to connect to your IBM i server for today's lab.</div>
-                  <div class="info-box">💡 <strong>Tip:</strong> Keep <code>raynor_primary_key.pem</code> in a known folder on your computer (such as your <strong>Downloads</strong> folder) so you can easily browse to it when connecting.</div>
+                  <div class="step-title">Save the private key file</div>
+                  <div class="step-desc">Save the <code>ssh_private_key.pem</code> file your instructor sent you to a folder on your computer. This is the private key you will use to connect to your IBM i server for today's lab.</div>
+                  <div class="info-box">💡 <strong>Tip:</strong> Keep <code>ssh_private_key.pem</code> in a known folder on your computer (such as your <strong>Downloads</strong> folder) so you can easily browse to it when connecting.</div>
                   <div class="info-box">💡 <strong>Key permissions:</strong> You don't need to change anything on the key file now. If you reach Lab 3 and SSH reports <strong>UNPROTECTED PRIVATE KEY FILE</strong>, follow the key-permissions fix (<strong>T2</strong>, mostly Windows) in the <strong>Lab 3 Troubleshooting</strong> section.</div>
                 </div>
               </div>
@@ -342,7 +342,7 @@
                 <div class="step-num">1</div>
                 <div class="step-body">
                   <div class="step-title">Add a new connection</div>
-                  <div class="step-desc">Click the IBM i icon in the Activity Bar (indicated by the red arrow in the screenshot below), then click the blue <strong>Connect to an IBM i</strong> button. For the connection name, enter <code>FLGHT4nn</code>. Enter the host IP <code>&lt;myIPaddress&gt;</code> and the user profile <code>ITZUSER</code>. You don't need a password. You will use the private key instead. Click <strong>Select File</strong> to find the <code>raynor_primary_key.pem</code> private key you saved in step 0.4, then click <strong>Connect</strong>.</div>
+                  <div class="step-desc">Click the IBM i icon in the Activity Bar (indicated by the red arrow in the screenshot below), then click the blue <strong>Connect to an IBM i</strong> button. For the connection name, enter <code>FLGHT4nn</code>. Enter the host IP <code>&lt;myIPaddress&gt;</code> and the user profile <code>ITZUSER</code>. You don't need a password. You will use the private key instead. Click <strong>Select File</strong> to find the <code>ssh_private_key.pem</code> private key you saved in step 0.4, then click <strong>Connect</strong>.</div>
                   <div class="step-screenshot">
                     <img src="img/ibmi_icon.png" alt="IBM i icon in the Bob Activity Bar"/>
                     <div class="step-screenshot-caption">Click the IBM i icon in the Activity Bar</div>

@@ -414,7 +414,7 @@
   // ── SERVER IP ADDRESS ────────────────────────────────────────────────────
   // Fills <myIPaddress> (from the IP address the attendee pastes once in step 0.3)
   // across the guide. No IP address is stored in this code. The key file is always
-  // raynor_primary_key.pem, written literally in the guide.
+  // ssh_private_key.pem, written literally in the guide.
   var IP_KEY     = 'flight400-ip-v1';
   var IPV4_RE = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
   var studentSel   = null;   // { num, nn, libNum, port } once a row is chosen

@@ -19,7 +19,7 @@ Static lab-guide website (plain HTML/CSS/vanilla JS, no package.json, no bundler
 - `*-plan.md`, `bob-file-write-paths.md`, `SAMPLE-SKILL*.md` at root are working notes/sample content, not code.
 
 ## Placeholder autofill (non-obvious, easy to break)
-`app.js` rewrites tokens after the attendee picks a library row (step 0.3) and pastes their IP: `FLGHT4nn`, `FLIGHT4nn`, `flght4nn`, `flight4nn`, `4nn`, `30nn`, `nn`, `<myIPaddress>`. Write guide text with these literal tokens; never hardcode a library number or IP. The key file is always the literal `raynor_primary_key.pem` (there is no server/backup picker and no `<server>` token).
+`app.js` rewrites tokens after the attendee picks a library row (step 0.3) and pastes their IP: `FLGHT4nn`, `FLIGHT4nn`, `flght4nn`, `flight4nn`, `4nn`, `30nn`, `nn`, `<myIPaddress>`. Write guide text with these literal tokens; never hardcode a library number or IP. The key file is always the literal `ssh_private_key.pem` (there is no server/backup picker and no `<server>` token).
 - Replacement runs ONLY inside `pre`, `code`, `.step-title`, `.step-desc`, `.uc-desc`, `.info-box`, `.warn-box`, `.detail-intro`, `.data-table td`, `.step-screenshot-caption`. Tokens in `.uc-title`, `.card-desc`, or other elements are not replaced.
 - Token order in `replaceTokens()` matters (most specific first). Selection is persisted in localStorage keys `flight400-{student,ip}-v1`.
 - Copy buttons only work inside `.step-prompt`, `.prompt-box`, or `.code-block` containing a `<pre>`.

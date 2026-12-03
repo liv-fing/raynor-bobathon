@@ -18,7 +18,7 @@
         <p class="mt-s"><strong>Why it matters:</strong> It shows how to give an existing application a modern look and feel without rewriting the business logic.</p>
       </div>
       <div class="card-meta">
-        <span class="card-tag">~30 min</span>
+        <span class="card-tag">40+ min</span>
         <span class="mode-pill mode-pill--developer">IBM i Developer mode</span>
       </div>
     </div>
@@ -39,7 +39,7 @@
         <div class="info-box">Note: this video includes all the steps for the lab as well.</div>
       </div>
 
-      <div class="detail-intro">Use Bob to analyze the FLIGHT400 <em>Create Order</em> 5250 screen and generate a full React 18 + Vite app styled with IBM Carbon, running natively in IBM i PASE. It takes about 30 minutes.</div>
+      <div class="detail-intro">Use Bob to analyze the FLIGHT400 <em>Create Order</em> 5250 screen and generate a full React 18 + Vite app styled with IBM Carbon, running natively in IBM i PASE. It takes 40+ minutes.</div>
 
       <div class="use-cases">
 
@@ -790,8 +790,17 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
               <div class="mode-step">
                 <div class="step-num">2</div>
                 <div class="step-body">
+                  <div class="step-title">Enable permissions</div>
+                  <div class="step-desc">To speed up development, click <strong>Permissions</strong> in the chat prompt area and check all the permission boxes. Bob can then make changes and run commands without stopping to ask you each time.</div>
+                  <div class="step-screenshot"><img src="img/enable-permissions.png" alt="Permissions menu in the Bob chat with Auto-approve turned on"/></div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
                   <div class="step-title">Copy the prompt and paste it</div>
                   <div class="step-desc">With the screenshot in the chat prompt, copy the prompt below, paste it after the screenshot, and send.</div>
+                  <div class="info-box">⏳ <strong>This step may take a long time to run</strong>, depending on how many people are connected to the IBM i server. If it seems slow, it can be a good idea to move on to the next lab while Bob keeps working. Come back and make sure you approve any permission requests as needed.</div>
                   <div class="step-prompt"><pre>Given this screenshot of the 5250 flight order screen from the Application Flight4nn in @FLGHT4nn, Build a single-page React 18 + Vite 4 app on IBM i (PASE) using @carbon/react ^1.x with the g100 dark theme that modernizes the IBM i 5250 screen shown in the attached screenshot. Create the app in the IFS at $HOME/flight4nn-frontend-apps/screen-name/. Use the g100 dark theme. All fields should have a list of values to select from. The dev server must run in the background using nohup … &amp; and write output to /tmp/vite-30nn.log and save the process ID to /tmp/vite-30nn.pid. Pin the Vite dev server to port 30nn if available.</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="info-box">🛠️ <strong>Problems?</strong> Bob looks stuck starting Vite: see <strong>T1</strong>. Page is blank later on: see <strong>T4</strong>. Both are in <strong>Lab 3 Troubleshooting</strong> below.</div>
                   <div class="step-screenshot">
@@ -823,10 +832,10 @@ These rules apply before any `npm`, `node`, `npx`, or `vite` command:
                 <div class="step-num">2</div>
                 <div class="step-body">
                   <div class="step-title">Forward your port to your laptop</div>
-                  <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <strong>PowerShell</strong> / <strong>Windows Terminal</strong> (Windows) or <strong>Terminal</strong> (macOS) on your laptop, from the folder that contains <code>raynor_primary_key.pem</code> (for example <code>cd ~/Downloads</code>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
+                  <div class="step-desc">The app runs on the IBM i, so your laptop needs a tunnel to port <code>30nn</code>. In <strong>PowerShell</strong> / <strong>Windows Terminal</strong> (Windows) or <strong>Terminal</strong> (macOS) on your laptop, from the folder that contains <code>ssh_private_key.pem</code> (for example <code>cd ~/Downloads</code>), run the command below and leave it running. No <code>sudo</code> or administrator rights are needed because port <code>30nn</code> is above 1024.</div>
                   <div class="warn-box">⚠️ Run this on your <strong>laptop</strong>, never in Bob's IBM i PASE terminal.</div>
                   <div class="info-box">🛠️ <strong>Problems?</strong> SSH says <strong>UNPROTECTED PRIVATE KEY FILE</strong>: see <strong>T2</strong>. The command errors or the tunnel will not stay up: see <strong>T3</strong>. Both are in <strong>Lab 3 Troubleshooting</strong> below.</div>
-                  <div class="step-prompt"><pre>ssh -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i raynor_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-prompt"><pre>ssh -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i ssh_private_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-screenshot">
                     <img src="img/cmdworked.png" alt="Terminal showing the Welcome to IBM Technology Zone banner and a $ prompt after the port forward connected"/>
                     <div class="step-screenshot-caption">This screen means the port forwarding was successful</div>
@@ -880,17 +889,17 @@ curl -I http://127.0.0.1:30nn</pre><button class="copy-btn" aria-label="Copy">Co
                 <div class="step-num">2</div>
                 <div class="step-body">
                   <div class="step-title">T2 — SSH says "UNPROTECTED PRIVATE KEY FILE" (mainly Windows; macOS / Linux fix included)</div>
-                  <div class="step-desc">SSH refuses a private key that other users on your laptop can read. Fix it from the folder that holds <code>raynor_primary_key.pem</code>.</div>
+                  <div class="step-desc">SSH refuses a private key that other users on your laptop can read. Fix it from the folder that holds <code>ssh_private_key.pem</code>.</div>
                   <div class="step-desc mt-m"><strong>macOS / Linux</strong> — in <strong>Terminal</strong>:</div>
                   <div class="step-prompt"><pre>cd ~/Downloads
-chmod 600 raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+chmod 600 ssh_private_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-m"><strong>Windows</strong> — in <strong>PowerShell</strong>, first look at who has access:</div>
                   <div class="step-prompt"><pre>cd $HOME\Downloads
-icacls raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+icacls ssh_private_key.pem</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s">Your own account must keep access. Other users or groups must not be able to read the key. To remove inherited access and grant read access to only your account, run (as Administrator if it fails):</div>
-                  <div class="step-prompt"><pre>icacls raynor_primary_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
-                  <div class="step-desc mt-s">Run <code>icacls raynor_primary_key.pem</code> again to confirm, then retry the SSH command from 3.4.</div>
-                  <div class="warn-box">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls raynor_primary_key.pem /remove:g "*S-1-5-32"</code></div>
+                  <div class="step-prompt"><pre>icacls ssh_private_key.pem /inheritance:r /grant:r "$($env:USERNAME):R"</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-desc mt-s">Run <code>icacls ssh_private_key.pem</code> again to confirm, then retry the SSH command from 3.4.</div>
+                  <div class="warn-box">⚠️ <strong>Only if</strong> <code>icacls</code> still lists an unusual <code>BUILTIN\BUILTIN</code> entry (SID <code>S-1-5-32</code>) after the command above, remove that one entry. Do not remove other entries, and ask your IT team if you cannot change permissions safely:<br/><br/><code>icacls ssh_private_key.pem /remove:g "*S-1-5-32"</code></div>
                 </div>
               </div>
 
@@ -901,17 +910,17 @@ icacls raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Co
                   <div class="step-desc">Check, in order:
                     <ul class="detail-list">
                       <li>The command runs in <strong>PowerShell / Terminal on your laptop</strong>, not in Bob's PASE terminal.</li>
-                      <li>The key file exists. <strong>Windows:</strong> in PowerShell run <code>Test-Path raynor_primary_key.pem</code> from the folder that holds it. <strong>macOS / Linux:</strong> run <code>ls raynor_primary_key.pem</code>.</li>
+                      <li>The key file exists. <strong>Windows:</strong> in PowerShell run <code>Test-Path ssh_private_key.pem</code> from the folder that holds it. <strong>macOS / Linux:</strong> run <code>ls ssh_private_key.pem</code>.</li>
                       <li>On the first connection SSH asks you to confirm the host fingerprint. Ask your instructor to confirm it before typing <code>yes</code>.</li>
                       <li>The terminal window stays open. If you are back at a plain prompt, the tunnel stopped. Run the command again.</li>
                     </ul>
                   </div>
                   <div class="step-desc mt-s">To make SSH fail loudly when the local port cannot be used, add <code>-N</code> and <code>-o ExitOnForwardFailure=yes</code>:</div>
-                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i raynor_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 30nn:127.0.0.1:30nn -o ServerAliveInterval=15 -i ssh_private_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s"><strong>Windows only:</strong> in a <strong>second</strong> PowerShell window you can test whether the local port is listening. <code>TcpTestSucceeded : True</code> means the tunnel is up:</div>
                   <div class="step-prompt"><pre>Test-NetConnection 127.0.0.1 -Port 30nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s"><strong>Port already used on your laptop?</strong> Keep the remote port <code>30nn</code> and forward to a different local port, for example <code>8080</code>:</div>
-                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 8080:127.0.0.1:30nn -o ServerAliveInterval=15 -i raynor_primary_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
+                  <div class="step-prompt"><pre>ssh -o ExitOnForwardFailure=yes -N -L 8080:127.0.0.1:30nn -o ServerAliveInterval=15 -i ssh_private_key.pem ITZUSER@&lt;myIPaddress&gt;</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-desc mt-s">Then open <code>http://127.0.0.1:8080</code> instead.</div>
                 </div>
               </div>
@@ -951,7 +960,7 @@ icacls raynor_primary_key.pem</pre><button class="copy-btn" aria-label="Copy">Co
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">In this lab you analyzed a 5250 green screen and generated a modern React 18 + Vite app styled with IBM Carbon, running natively on IBM i PASE — in about 30 minutes. The natural next step is connecting the React front end to the real IBM i business logic and Db2 for i database via a REST or Web Services layer.</p>
+            <p class="uc-desc">In this lab you analyzed a 5250 green screen and generated a modern React 18 + Vite app styled with IBM Carbon, running natively on IBM i PASE — in 40+ minutes. The natural next step is connecting the React front end to the real IBM i business logic and Db2 for i database via a REST or Web Services layer.</p>
           </div></div>
         </div>
 

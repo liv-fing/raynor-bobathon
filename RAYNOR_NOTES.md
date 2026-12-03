@@ -63,7 +63,7 @@ To check the result, open `offline/index.html` directly in a browser (no server 
 | Library name `FLGHT4nn` | Rows of `#attendee-table` in `docs/tracks/setup.html` | Only if the attendee count or numbering changes |
 | Dev port `30nn` | Same table (`Dev Port` and `React App URL` columns) | Same as above |
 | Server IP address | Typed by each attendee in step 0.3 (`<myIPaddress>` token) | **No.** Never hardcode an IP |
-| Key file name | Literal `raynor_primary_key.pem` in `setup.html` and `track-7.html` | No |
+| Key file name | Literal `ssh_private_key.pem` in `setup.html` and `track-7.html` | No |
 
 ### Default table
 
@@ -110,9 +110,9 @@ Note that `build-offline.py` builds from `docs/index.html` and the shared tracks
 
 `app.js` replaces `FLGHT4nn`, `FLIGHT4nn`, `flght4nn`, `flight4nn`, `4nn`, `30nn`, `nn`, and `<myIPaddress>` after the attendee selects a row and enters an IP. Write guide text with the literal tokens and never a real library number or IP. Replacement only runs inside `pre`, `code`, `.step-title`, `.step-desc`, `.uc-desc`, `.info-box`, `.warn-box`, `.detail-intro`, `.data-table td`, and `.step-screenshot-caption`.
 
-## 4. Private key distribution for Raynor (`raynor_primary_key.pem`)
+## 4. Private key distribution for Raynor (`ssh_private_key.pem`)
 
-The guide tells attendees (step 0.4) to unzip a password-protected archive from the instructor, which must leave a file named exactly `raynor_primary_key.pem`. Steps 0.5 and 4.4 to 4.6 (`docs/tracks/setup.html`, `docs/tracks/track-7.html`) use that literal name. There is no key picker, no `<server>` token, and no download link in the guide.
+The guide tells attendees (step 0.4) to unzip a password-protected archive from the instructor, which must leave a file named exactly `ssh_private_key.pem`. Steps 0.5 and 4.4 to 4.6 (`docs/tracks/setup.html`, `docs/tracks/track-7.html`) use that literal name. There is no key picker, no `<server>` token, and no download link in the guide.
 
 ### Rules (security)
 
@@ -124,20 +124,20 @@ The guide tells attendees (step 0.4) to unzip a password-protected archive from 
 
 ### Instructor procedure (outside this repo)
 
-1. Generate a dedicated key pair on the instructor's machine, naming the private key exactly `raynor_primary_key.pem`:
+1. Generate a dedicated key pair on the instructor's machine, naming the private key exactly `ssh_private_key.pem`:
    ```bash
-   ssh-keygen -t ed25519 -f raynor_primary_key.pem -C "raynor-bobathon"
+   ssh-keygen -t ed25519 -f ssh_private_key.pem -C "raynor-bobathon"
    ```
-   This also writes `raynor_primary_key.pem.pub`. If the IBM i / Code for IBM i version in use rejects the OpenSSH-format key, regenerate as RSA (`-t rsa -b 4096`) or in PEM format (`-m PEM`) and re-test the connection before the session.
+   This also writes `ssh_private_key.pem.pub`. If the IBM i / Code for IBM i version in use rejects the OpenSSH-format key, regenerate as RSA (`-t rsa -b 4096`) or in PEM format (`-m PEM`) and re-test the connection before the session.
 2. Add the **public** key (`.pub`) to `~/.ssh/authorized_keys` for `ITZUSER` on the Raynor IBM i. Ensure `~/.ssh` is mode `700`, `authorized_keys` is `600`, and the home directory is not group- or world-writable. The IBM i SSH daemon ignores keys otherwise.
 3. Test from a clean machine before the event:
    ```bash
-   chmod 600 raynor_primary_key.pem
-   ssh -i raynor_primary_key.pem ITZUSER@<server-ip>
+   chmod 600 ssh_private_key.pem
+   ssh -i ssh_private_key.pem ITZUSER@<server-ip>
    ```
 4. Package the private key in a password-protected zip, and keep only the `.pem` inside it (not the `.pub`):
    ```bash
-   zip -e raynor_key.zip raynor_primary_key.pem
+   zip -e raynor_key.zip ssh_private_key.pem
    ```
    `zip -e` uses legacy ZipCrypto, which opens with a double-click on macOS and Windows (the guide says to double-click). AES-256 zips (for example `7z a -tzip -mem=AES256`) are stronger, but macOS Archive Utility cannot open them and attendees would need a third-party tool. Pick one deliberately and tell attendees if the extraction method differs from step 0.4.
 5. Distribute the zip to attendees through the agreed channel, and give the password separately.
@@ -145,7 +145,7 @@ The guide tells attendees (step 0.4) to unzip a password-protected archive from 
 
 ### Attendee-side permissions
 
-The guide already covers `chmod 600 raynor_primary_key.pem` (macOS/Linux) and the `icacls` fix (Windows) in `docs/tracks/track-7.html` troubleshooting. If you edit those steps, keep the key file name literal and rebuild (sections 1 and 2).
+The guide already covers `chmod 600 ssh_private_key.pem` (macOS/Linux) and the `icacls` fix (Windows) in `docs/tracks/track-7.html` troubleshooting. If you edit those steps, keep the key file name literal and rebuild (sections 1 and 2).
 
 ---
 
