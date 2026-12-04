@@ -11,7 +11,7 @@
       <div class="card-desc">
         Give a green-screen application a modern web face with Bob’s help.
         <p class="mt-s"><strong>What you’ll do:</strong></p>
-        <p class="mt-xs"><strong>1. Open the green screen.</strong> Open the 5250 terminal built into Bob, sign on, launch the FLIGHT400 program, and take a screenshot of the screen.</p>
+        <p class="mt-xs"><strong>1. View the green screen.</strong> Preview the FLIGHT400 Create Order display file in the Object Browser. Optionally, sign on to the 5250 terminal built into Bob and launch the program.</p>
         <p class="mt-xs"><strong>2. Create a helper skill.</strong> Give Bob a skill that teaches it how to run React and Vite on IBM i PASE.</p>
         <p class="mt-xs"><strong>3. Generate the app.</strong> Have Bob build a React web application styled with IBM Carbon from your screenshot.</p>
         <p class="mt-xs"><strong>4. Run it.</strong> Forward a port to your laptop and open the running app in your browser.</p>
@@ -45,17 +45,32 @@
 
         <div class="use-case">
           <div class="use-case-header">
-            <div class="uc-title">3.1 — Open the 5250 Green Screen in Bob</div>
+            <div class="uc-title">3.1 — View the Green Screen</div>
             <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l5 5 5-5"/></svg></div>
           </div>
           <div class="uc-body"><div class="uc-body-inner">
-            <p class="uc-desc">Bob has a built-in 5250 terminal that uses your existing IBM i connection. There is nothing to install, no extra SSH command, and it works the same on Windows and macOS.</p>
-            <div class="info-box">💡 If the 5250 emulator doesn't work for you, don't worry. Just keep going. You can complete the rest of the lab without it. It is only here to show you the existing green-screen application before we modernize it.</div>
+            <p class="uc-desc">Before modernizing the FLIGHT400 <em>Create Order</em> screen, take a look at the existing green-screen application. The quickest way is to preview the display file in the Object Browser (step 1). Signing on to Bob's built-in 5250 terminal (steps 2 to 5) is <strong>optional</strong>.</p>
+            <div class="info-box">💡 Steps 2 to 5 are optional. They only show the live application before we modernize it. If the 5250 terminal doesn't work for you, or you are short on time, skip them. You can complete the rest of the lab without them, because the screenshot Bob needs is provided in step 3.3.</div>
             <div class="mode-steps">
               <div class="mode-step">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                  <div class="step-title">Open the 5250 terminal in Bob</div>
+                  <div class="step-title">Preview the Create Order screen</div>
+                  <div class="step-desc">In the IBM i sidebar, expand <strong>Object Browser</strong> and your <code>FLGHT4nn</code> library, then <strong>Source Files</strong> and the <code>QDDSSRCD</code> folder. Open <code>FRS001DF</code> (the Create Order screen) and click <strong>Preview All</strong> on the first line. The screen is drawn like a 5250 display, with no sign-on and no need to run the program.</div>
+                  <div class="step-screenshot">
+                    <img src="img/updated-search2.png" alt="Opening FRS001DF in QDDSSRCD and clicking Preview All"/>
+                    <div class="step-screenshot-caption">Open FRS001DF and click Preview All</div>
+                  </div>
+                  <div class="step-screenshot">
+                    <img src="img/prev.png" alt="Rendered preview of the FRS001DF screen"/>
+                    <div class="step-screenshot-caption">Rendered preview of FRS001DF</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">(Optional) Open the 5250 terminal in Bob</div>
                   <div class="step-desc">Make sure Bob is still connected to your IBM i. In the bottom status bar, hover over <strong>ibm i ae primary</strong> and click <strong>Terminals</strong>. When you see the prompt <strong>Select a terminal type</strong> at the top of the window, choose <strong>5250</strong>. You should see the IBM i <strong>Sign On</strong> screen.</div>
                   <div class="step-screenshot">
                     <img src="img/hover-click-terminals.png" alt="Hovering over ibm i ae primary in the status bar and clicking Terminals"/>
@@ -72,9 +87,9 @@
                 </div>
               </div>
               <div class="mode-step">
-                <div class="step-num">2</div>
+                <div class="step-num">3</div>
                 <div class="step-body">
-                  <div class="step-title">Log in to the 5250 terminal</div>
+                  <div class="step-title">(Optional) Log in to the 5250 terminal</div>
                   <div class="step-desc">On the Sign On screen, type the same <strong>username</strong> you have been using. Press <strong>Tab</strong> to move to the next field, which is <strong>Password</strong>. Type the password your instructor gave you, then press <strong>Enter</strong>. You will land on the <strong>main menu</strong>.</div>
                   <div class="step-screenshot">
                     <img src="img/5250user.png" alt="Sign On screen with the user name entered"/>
@@ -88,9 +103,9 @@
                 </div>
               </div>
               <div class="mode-step">
-                <div class="step-num">3</div>
+                <div class="step-num">4</div>
                 <div class="step-body">
-                  <div class="step-title">Add your library</div>
+                  <div class="step-title">(Optional) Add your library</div>
                   <div class="step-desc">At the IBM i Main Menu, type the following command on the command line and press <strong>Enter</strong> to add the <strong>FLGHT4nn</strong> library to your session's library list. You should then see the message <strong>Library FLGHT4nn added to library list.</strong></div>
                   <div class="step-prompt"><pre>ADDLIBLE FLGHT4nn</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-screenshot">
@@ -104,9 +119,9 @@
                 </div>
               </div>
               <div class="mode-step">
-                <div class="step-num">4</div>
+                <div class="step-num">5</div>
                 <div class="step-body">
-                  <div class="step-title">Launch the program</div>
+                  <div class="step-title">(Optional) Launch the program</div>
                   <div class="step-desc">On the command line, type the following command and press <strong>Enter</strong> to launch the Flight Maintenance program directly.</div>
                   <div class="step-prompt"><pre>CALL FLGHT4nn/FRS021</pre><button class="copy-btn" aria-label="Copy">Copy</button></div>
                   <div class="step-screenshot">
